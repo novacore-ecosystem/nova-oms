@@ -12,6 +12,7 @@ import {
   OrderStatus,
 } from '@/services/order';
 import { useLocalOrdersStore } from '@/shared/stores/local-orders.store';
+import { inventoryKeys } from '@/features/inventory';
 import type { CriteriaFilter } from '@/services/shared/criteria-request';
 import type { UpdateOrderOwnerInfoFormValues, EditOrderItemsFormValues } from '../orders.schema';
 
@@ -116,6 +117,12 @@ export function useLocalOrdersQuery() {
   };
 }
 
+/**
+ * `CancelOrderHandler` unconditionally restocks (idempotent, no-op if the
+ * order's stock was never deducted) — invalidate the whole `inventory` tree
+ * since the order only carries productId/variationId, not the Inventory
+ * aggregate's own id, so specific entries can't be targeted from here.
+ */
 export function useCancelOrderMutation() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -123,6 +130,7 @@ export function useCancelOrderMutation() {
     onSuccess: (_data, orderId) => {
       queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) });
       queryClient.invalidateQueries({ queryKey: orderKeys.searches() });
+      queryClient.invalidateQueries({ queryKey: inventoryKeys.all });
     },
   });
 }
@@ -175,7 +183,11 @@ export function useUpdateOrderMutation() {
   });
 }
 
-/** Admin-only — DELETE /orders/{orderId}, only valid while Pending or Cancelled. */
+/**
+ * Admin-only — DELETE /orders/{orderId}, only valid while Pending or
+ * Cancelled. `DeleteOrderHandler` unconditionally restocks before deleting —
+ * same whole-tree inventory invalidation as cancel, for the same reason.
+ */
 export function useDeleteOrderMutation() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -183,6 +195,7 @@ export function useDeleteOrderMutation() {
     onSuccess: (_data, orderId) => {
       queryClient.removeQueries({ queryKey: orderKeys.detail(orderId) });
       queryClient.invalidateQueries({ queryKey: orderKeys.searches() });
+      queryClient.invalidateQueries({ queryKey: inventoryKeys.all });
     },
   });
 }
