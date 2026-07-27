@@ -24,6 +24,7 @@ import {
   useWarehouseQuery,
   useInventoriesSearchQuery,
   useInventoryTransactionsSearchQuery,
+  useProductsByIds,
 } from '../api/inventory.queries';
 
 // Detail tabs show one page of records rather than adding pagination UI to a
@@ -34,6 +35,7 @@ const DETAIL_TAB_PAGE_SIZE = 50;
 
 export function WarehouseDetailPage({ warehouseId }: { warehouseId: string }) {
   const t = useTranslations('inventory.warehouses.detail');
+  const tSummary = useTranslations('inventoryUi.summaryCard');
   const tNav = useTranslations('nav');
   const router = useRouter();
   const { data: warehouse, isLoading } = useWarehouseQuery(warehouseId);
@@ -42,6 +44,9 @@ export function WarehouseDetailPage({ warehouseId }: { warehouseId: string }) {
     pageSize: DETAIL_TAB_PAGE_SIZE,
   });
   const warehouseRecords = inventoriesResult?.items ?? [];
+  const { byId: productById } = useProductsByIds(
+    warehouseRecords.map((record) => record.productId),
+  );
   const { data: transactionsResult, isLoading: transactionsLoading } =
     useInventoryTransactionsSearchQuery({ warehouseId, pageSize: DETAIL_TAB_PAGE_SIZE });
   const transactions = transactionsResult?.items ?? [];
@@ -92,34 +97,43 @@ export function WarehouseDetailPage({ warehouseId }: { warehouseId: string }) {
               <AppTable>
                 <AppTableHeader>
                   <AppTableRow>
-                    <AppTableHead>{t('stockTable.inventoryId')}</AppTableHead>
-                    <AppTableHead>{t('stockTable.productId')}</AppTableHead>
-                    <AppTableHead>{t('stockTable.variationId')}</AppTableHead>
+                    <AppTableHead>{t('stockTable.product')}</AppTableHead>
                     <AppTableHead>{t('stockTable.quantity')}</AppTableHead>
                     <AppTableHead />
                   </AppTableRow>
                 </AppTableHeader>
                 <AppTableBody>
-                  {warehouseRecords.map((record) => (
-                    <AppTableRow key={record.id}>
-                      <AppTableCell className="font-mono text-xs">{record.id}</AppTableCell>
-                      <AppTableCell className="font-mono text-xs">{record.productId}</AppTableCell>
-                      <AppTableCell className="font-mono text-xs">
-                        {record.productVariationId}
-                      </AppTableCell>
-                      <AppTableCell>
-                        <StockQuantity value={record.quantity} />
-                      </AppTableCell>
-                      <AppTableCell>
-                        <IconButton
-                          aria-label={t('actions.view')}
-                          onClick={() => router.push(`/inventory/${record.id}`)}
-                        >
-                          <Eye />
-                        </IconButton>
-                      </AppTableCell>
-                    </AppTableRow>
-                  ))}
+                  {warehouseRecords.map((record) => {
+                    const product = productById[record.productId];
+                    const variation = product?.variations?.find(
+                      (v) => v.id === record.productVariationId,
+                    );
+                    return (
+                      <AppTableRow key={record.id}>
+                        <AppTableCell>
+                          <div className="font-medium">
+                            {product?.name ?? product?.code ?? record.productId}
+                          </div>
+                          {variation?.sku ? (
+                            <div className="text-muted-foreground text-xs">
+                              {tSummary('variant')}: {variation.sku}
+                            </div>
+                          ) : null}
+                        </AppTableCell>
+                        <AppTableCell>
+                          <StockQuantity value={record.quantity} />
+                        </AppTableCell>
+                        <AppTableCell>
+                          <IconButton
+                            aria-label={t('actions.view')}
+                            onClick={() => router.push(`/inventory/${record.id}`)}
+                          >
+                            <Eye />
+                          </IconButton>
+                        </AppTableCell>
+                      </AppTableRow>
+                    );
+                  })}
                 </AppTableBody>
               </AppTable>
             </div>

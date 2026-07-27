@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -18,13 +18,13 @@ import {
 import { EntityHeader } from '@/shared/entity';
 import { InventoryToolbar, InventoryFilters, StockQuantity } from '@/shared/inventory';
 import { Eye } from 'lucide-react';
-import { useSearchProductsQuery } from '@/features/products';
+import { useSearchProductsQuery, useProductQuery } from '@/features/products';
 import type { GetInventoryResponse } from '@/services/inventory';
-import { useProductQuery } from '@/features/products';
 import {
   useInventoriesSearchQuery,
   useWarehousesSearchQuery,
   useProductStockQuery,
+  useProductsByIds,
 } from '../api/inventory.queries';
 
 // Reasonable bound for populating the warehouse filter dropdown — warehouses
@@ -36,6 +36,7 @@ const PAGE_SIZE = 20;
 
 export function StockPage() {
   const t = useTranslations('inventory.stock');
+  const tSummary = useTranslations('inventoryUi.summaryCard');
   const router = useRouter();
 
   // --- Section 1: look up a real stock rollup for a product/variation ---
@@ -67,6 +68,14 @@ export function StockPage() {
     label: w.name ?? w.code ?? w.id,
   }));
 
+  const warehouseById = useMemo(() => {
+    const map: Record<string, string> = {};
+    (warehousesResult?.items ?? []).forEach((w) => {
+      map[w.id] = w.name ?? w.code ?? w.id;
+    });
+    return map;
+  }, [warehousesResult]);
+
   const [filters, setFilters] = useState<{ warehouseId?: string }>({});
   const [page, setPage] = useState(1);
 
@@ -76,11 +85,40 @@ export function StockPage() {
     pageSize: PAGE_SIZE,
   });
 
+  const recordProductIds = useMemo(
+    () => (recordsResult?.items ?? []).map((record) => record.productId),
+    [recordsResult],
+  );
+  const { byId: productById } = useProductsByIds(recordProductIds);
+
   const columns: ColumnDef<GetInventoryResponse>[] = [
-    { accessorKey: 'id', header: t('table.inventoryId') },
-    { accessorKey: 'productId', header: t('table.productId') },
-    { accessorKey: 'productVariationId', header: t('table.variationId') },
-    { accessorKey: 'warehouseId', header: t('table.warehouseId') },
+    {
+      id: 'product',
+      header: t('table.product'),
+      cell: ({ row }) => {
+        const product = productById[row.original.productId];
+        const variation = product?.variations?.find(
+          (v) => v.id === row.original.productVariationId,
+        );
+        return (
+          <div>
+            <div className="font-medium">
+              {product?.name ?? product?.code ?? row.original.productId}
+            </div>
+            {variation?.sku ? (
+              <div className="text-muted-foreground text-xs">
+                {tSummary('variant')}: {variation.sku}
+              </div>
+            ) : null}
+          </div>
+        );
+      },
+    },
+    {
+      id: 'warehouse',
+      header: t('table.warehouse'),
+      cell: ({ row }) => warehouseById[row.original.warehouseId] ?? row.original.warehouseId,
+    },
     {
       id: 'quantity',
       header: t('table.quantity'),

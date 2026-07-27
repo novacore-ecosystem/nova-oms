@@ -49,9 +49,7 @@
         "updatedAt": "Updated at"
       },
       "stockTable": {
-        "inventoryId": "Inventory ID",
-        "productId": "Product ID",
-        "variationId": "Variation ID",
+        "product": "Product",
         "quantity": "Quantity"
       },
       "actions": {
@@ -75,10 +73,8 @@
       "emptyDescription": "Records appear here once a stock-in/out/adjust action is recorded, or open one directly by ID."
     },
     "table": {
-      "inventoryId": "Inventory ID",
-      "productId": "Product ID",
-      "variationId": "Variation ID",
-      "warehouseId": "Warehouse ID",
+      "product": "Product",
+      "warehouse": "Warehouse",
       "quantity": "Quantity"
     },
     "actions": {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   getWarehouse,
   createWarehouse,
@@ -15,6 +15,8 @@ import {
   adjustStock,
   type GetProductStockParams,
 } from '@/services/inventory';
+import { getProduct, type GetProductResponse } from '@/services/product';
+import { productKeys } from '@/features/products';
 import type { CriteriaFilter } from '@/services/shared/criteria-request';
 import type {
   CreateWarehouseFormValues,
@@ -138,6 +140,33 @@ export function useInventoryTransactionsSearchQuery(
       return searchInventoryTransactions({ filters, page: params.page, pageSize: params.pageSize });
     },
   });
+}
+
+/**
+ * Batch-resolves productId -> product (name, code, variations) for a set of
+ * inventory rows. `GetInventoryResponse`/`SearchInventoriesItemResponse` only
+ * ever carry `productId`/`productVariationId` — no denormalized name exists
+ * on the Inventory service's own DTOs, per `SearchInventoriesQuery.cs` — so
+ * callers that want to show a human-readable product/variant instead of raw
+ * GUIDs resolve it here, one `getProduct` per distinct id, cached under the
+ * same `productKeys.detail` key the Products feature itself uses.
+ */
+export function useProductsByIds(productIds: string[]) {
+  const uniqueIds = Array.from(new Set(productIds));
+  const queries = useQueries({
+    queries: uniqueIds.map((id) => ({
+      queryKey: productKeys.detail(id),
+      queryFn: () => getProduct(id),
+    })),
+  });
+
+  const byId: Record<string, GetProductResponse> = {};
+  uniqueIds.forEach((id, index) => {
+    const data = queries[index]?.data;
+    if (data) byId[id] = data;
+  });
+
+  return { byId, isLoading: queries.some((q) => q.isLoading) };
 }
 
 export function useProductStockQuery(productId: string, params: GetProductStockParams = {}) {
