@@ -7,5 +7,7 @@
   "browseProducts": "Browse products",
   "clearCart": "Clear cart",
   "remove": "Remove",
-  "proceedToCheckout": "Proceed to checkout"
+  "proceedToCheckout": "Proceed to checkout",
+  "insufficientStock": "Only {available} left in stock — remove or reduce this item to continue.",
+  "insufficientStockNotice": "One or more items no longer have enough stock. Remove or reduce them before checking out."
 }

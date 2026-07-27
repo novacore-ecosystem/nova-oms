@@ -91,6 +91,7 @@ export function ProductVariantsTab({ product }: { product: GetProductResponse })
         <AppTable>
           <AppTableHeader>
             <AppTableRow>
+              <AppTableHead>{t('table.name')}</AppTableHead>
               <AppTableHead>{t('table.sku')}</AppTableHead>
               <AppTableHead>{t('table.price')}</AppTableHead>
               <AppTableHead>{t('table.status')}</AppTableHead>
@@ -101,6 +102,7 @@ export function ProductVariantsTab({ product }: { product: GetProductResponse })
           <AppTableBody>
             {variations.map((variation, index) => (
               <AppTableRow key={variation.id}>
+                <AppTableCell>{variation.name}</AppTableCell>
                 <AppTableCell>{variation.sku}</AppTableCell>
                 <AppTableCell>{variation.price.toFixed(2)}</AppTableCell>
                 <AppTableCell>
@@ -170,7 +172,7 @@ export function ProductVariantsTab({ product }: { product: GetProductResponse })
         onOpenChange={(open) => !open && setDeleteTarget(null)}
         onConfirm={handleDeleteConfirm}
         isPending={deleteMutation.isPending}
-        title={tConfirmDelete('title', { name: deleteTarget?.sku ?? '' })}
+        title={tConfirmDelete('title', { name: deleteTarget?.name ?? deleteTarget?.sku ?? '' })}
       />
     </div>
   );

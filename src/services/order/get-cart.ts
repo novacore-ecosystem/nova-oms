@@ -7,12 +7,19 @@ export interface CartItemResponse {
   productName: string;
   unitPrice: number;
   quantity: number;
+  /** Live from Inventory Service as of this response. */
+  availableStock: number;
+  /** True when `quantity` exceeds `availableStock`. The line is kept (not dropped) so the UI can mark/disable it. */
+  isInsufficientStock: boolean;
 }
 
 /**
  * Never a stale snapshot — every read re-resolves name/price/availability from
- * the product catalog; a line whose variation became unavailable is silently
- * dropped before the response is built (not returned, not errored).
+ * the product catalog; a line whose variation was deleted or made permanently
+ * unorderable is dropped before the response is built. An insufficient-STOCK
+ * line is different — it's kept and marked via `isInsufficientStock`, not
+ * dropped, so the user can see and act on it (remove/replace) rather than
+ * having it silently vanish.
  */
 export interface CartResponse {
   items: CartItemResponse[];

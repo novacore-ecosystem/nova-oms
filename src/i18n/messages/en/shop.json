@@ -5,6 +5,7 @@
   "addToCart": "Add to cart",
   "addedToCart": "Added to cart.",
   "addToCartError": "Couldn't add to cart.",
+  "outOfStockError": "That item just sold out — please refresh and try again.",
   "emptyTitle": "No products found",
   "emptyDescription": "Try a different search or filter.",
   "errorTitle": "Couldn't load products",
@@ -16,6 +17,8 @@
     "quantity": "Quantity",
     "addToCart": "Add to cart",
     "addedToCart": "Added to cart.",
-    "addToCartError": "Couldn't add to cart."
+    "addToCartError": "Couldn't add to cart.",
+    "outOfStock": "Out of stock",
+    "outOfStockError": "That variant just sold out — please choose another."
   }
 }

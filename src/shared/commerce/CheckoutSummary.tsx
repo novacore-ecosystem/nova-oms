@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { AppCard, AppCardHeader, AppCardTitle, AppCardContent } from '@/shared/ui';
+import { AppBadge, AppCard, AppCardHeader, AppCardTitle, AppCardContent } from '@/shared/ui';
 import { ProductPrice } from './ProductPrice';
 import type { CartItemResponse } from '@/services/order';
 
@@ -21,9 +21,14 @@ export function CheckoutSummary({ items }: CheckoutSummaryProps) {
       </AppCardHeader>
       <AppCardContent className="space-y-3">
         {items.map((item) => (
-          <div key={item.variationId} className="flex justify-between text-sm">
+          <div key={item.variationId} className="flex items-center justify-between gap-2 text-sm">
             <span>
               {item.productName} × {item.quantity}
+              {item.isInsufficientStock ? (
+                <AppBadge variant="destructive" className="ml-2">
+                  {t('insufficientStock', { available: item.availableStock })}
+                </AppBadge>
+              ) : null}
             </span>
             <ProductPrice value={item.unitPrice * item.quantity} />
           </div>

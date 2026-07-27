@@ -4,6 +4,7 @@ import { BASE_PATH } from './_base';
 export interface ProductVariationResponse {
   id: string;
   sku: string | null;
+  name: string | null;
   barcode: string | null;
   price: number;
   cost: number | null;
@@ -16,6 +17,8 @@ export interface ProductVariationResponse {
   status: string | null;
   isDefault: boolean;
   displayOrder: number;
+  /** Null when Inventory Service couldn't be reached (fail-open) — not the same as 0 (confirmed out of stock). */
+  availableStock: number | null;
 }
 
 export interface GetProductResponse {

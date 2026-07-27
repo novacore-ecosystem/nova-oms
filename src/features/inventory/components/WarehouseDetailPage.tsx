@@ -108,15 +108,16 @@ export function WarehouseDetailPage({ warehouseId }: { warehouseId: string }) {
                     const variation = product?.variations?.find(
                       (v) => v.id === record.productVariationId,
                     );
+                    const variationLabel = variation?.name ?? variation?.sku;
                     return (
                       <AppTableRow key={record.id}>
                         <AppTableCell>
                           <div className="font-medium">
                             {product?.name ?? product?.code ?? record.productId}
                           </div>
-                          {variation?.sku ? (
+                          {variationLabel ? (
                             <div className="text-muted-foreground text-xs">
-                              {tSummary('variant')}: {variation.sku}
+                              {tSummary('variant')}: {variationLabel}
                             </div>
                           ) : null}
                         </AppTableCell>

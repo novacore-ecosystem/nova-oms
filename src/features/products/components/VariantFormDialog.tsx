@@ -29,6 +29,7 @@ export function VariantFormDialog({ state, onOpenChange }: VariantFormDialogProp
   const defaultValues: VariationFormValues = isEdit
     ? {
         sku: state.variation.sku ?? '',
+        name: state.variation.name ?? '',
         price: String(state.variation.price),
         barcode: state.variation.barcode ?? '',
         cost: state.variation.cost != null ? String(state.variation.cost) : undefined,
@@ -36,7 +37,7 @@ export function VariantFormDialog({ state, onOpenChange }: VariantFormDialogProp
         status: state.variation.status ?? '',
         images: state.variation.images ?? [],
       }
-    : { sku: '', price: '', barcode: '', images: [] };
+    : { sku: '', name: '', price: '', barcode: '', images: [] };
 
   const form = useAppForm<VariationFormValues>({ schema: variationFormSchema, defaultValues });
 
@@ -73,6 +74,7 @@ export function VariantFormDialog({ state, onOpenChange }: VariantFormDialogProp
           className="space-y-4"
           key={isEdit ? state.variation.id : 'create'}
         >
+          <FormField<VariationFormValues> name="name" label={t('name')} />
           <div className="grid grid-cols-2 gap-4">
             <FormField<VariationFormValues> name="sku" label={t('sku')} />
             <FormField<VariationFormValues> name="price" type="number" label={t('price')} />

@@ -3,6 +3,7 @@ import { BASE_PATH } from './_base';
 
 export interface UpdateVariationRequest {
   sku: string;
+  name: string;
   price: number;
   /** Free-text status (e.g. "Active"/"Inactive"/"Discontinued"). */
   status?: string;

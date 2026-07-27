@@ -10,6 +10,7 @@ import { useProductQuery } from '@/features/products';
 import { useCategoriesTreeQuery, flattenTree } from '@/features/categories';
 import { useTagsQuery } from '@/features/tags';
 import { useAddCartItemMutation } from '@/features/cart';
+import { getInsufficientStockVariationIds } from '@/shared/types';
 
 export function ShopProductDetailPage({ productId }: { productId: string }) {
   const t = useTranslations('shop.detail');
@@ -24,6 +25,8 @@ export function ShopProductDetailPage({ productId }: { productId: string }) {
     () => variations.find((v) => v.isDefault)?.id ?? variations[0]?.id,
   );
   const [quantity, setQuantity] = useState(1);
+  /** Populated when Add Cart rejects a variation as out of stock since this page's data loaded (e.g. someone else bought the last unit) — merged into VariantSelector's disabled state alongside the loaded `availableStock`. */
+  const [locallyOutOfStockIds, setLocallyOutOfStockIds] = useState<Set<string>>(new Set());
 
   if (isLoading) {
     return <AppLoading />;
@@ -46,8 +49,14 @@ export function ShopProductDetailPage({ productId }: { productId: string }) {
     try {
       await addItemMutation.mutateAsync({ variationId: selectedVariation.id, quantity });
       toast.success(t('addedToCart'));
-    } catch {
-      toast.error(t('addToCartError'));
+    } catch (err) {
+      const insufficientIds = getInsufficientStockVariationIds(err);
+      if (insufficientIds?.includes(selectedVariation.id)) {
+        setLocallyOutOfStockIds((prev) => new Set(prev).add(selectedVariation.id));
+        toast.error(t('outOfStockError'));
+      } else {
+        toast.error(t('addToCartError'));
+      }
     }
   }
 
@@ -84,9 +93,16 @@ export function ShopProductDetailPage({ productId }: { productId: string }) {
         <div className="space-y-4">
           <p className="text-muted-foreground text-sm">{product.description}</p>
 
-          <p className="text-2xl font-semibold">
-            <ProductPrice value={selectedVariation?.price} />
-          </p>
+          <div className="flex items-center gap-2">
+            <p className="text-2xl font-semibold">
+              <ProductPrice value={selectedVariation?.price} />
+            </p>
+            {selectedVariation &&
+            (selectedVariation.availableStock === 0 ||
+              locallyOutOfStockIds.has(selectedVariation.id)) ? (
+              <AppBadge variant="destructive">{t('outOfStock')}</AppBadge>
+            ) : null}
+          </div>
 
           <div className="flex flex-wrap gap-1">
             {categoryNames.map((name) => (
@@ -107,6 +123,7 @@ export function ShopProductDetailPage({ productId }: { productId: string }) {
               variations={variations}
               value={variationId}
               onChange={setVariationId}
+              additionalOutOfStockIds={locallyOutOfStockIds}
             />
           </div>
 
@@ -115,7 +132,14 @@ export function ShopProductDetailPage({ productId }: { productId: string }) {
             <QuantitySelector value={quantity} onChange={setQuantity} />
           </div>
 
-          <PrimaryButton disabled={!selectedVariation} onClick={handleAddToCart}>
+          <PrimaryButton
+            disabled={
+              !selectedVariation ||
+              selectedVariation.availableStock === 0 ||
+              locallyOutOfStockIds.has(selectedVariation.id)
+            }
+            onClick={handleAddToCart}
+          >
             {t('addToCart')}
           </PrimaryButton>
         </div>

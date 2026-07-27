@@ -4,7 +4,8 @@
   },
   "variantSelector": {
     "placeholder": "Select a variant",
-    "unavailable": "No purchasable variants available."
+    "unavailable": "No purchasable variants available.",
+    "outOfStock": "Out of stock"
   },
   "quantitySelector": {
     "decrease": "Decrease quantity",
@@ -17,7 +18,8 @@
   },
   "checkoutSummary": {
     "title": "Review your order",
-    "total": "Total"
+    "total": "Total",
+    "insufficientStock": "Only {available} left"
   },
   "orderStatus": {
     "pending": "Pending",

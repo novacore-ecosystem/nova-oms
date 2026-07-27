@@ -29,6 +29,7 @@ export function OrdersListPage() {
   useOrderRealtimeUpdates();
 
   const [search, setSearch] = useState('');
+  const [orderId, setOrderId] = useState('');
   const [status, setStatus] = useState<OrderStatus | undefined>(undefined);
   const [phone, setPhone] = useState('');
   const [phoneMode, setPhoneMode] = useState<'prefix' | 'suffix'>('prefix');
@@ -40,6 +41,7 @@ export function OrdersListPage() {
 
   const { data, isLoading } = useOrdersSearchQuery({
     keyword: search || undefined,
+    orderId: orderId || undefined,
     status,
     phone: phone || undefined,
     phoneMode,
@@ -73,6 +75,7 @@ export function OrdersListPage() {
   ];
 
   function handleClearFilters() {
+    setOrderId('');
     setStatus(undefined);
     setPhone('');
     setPhoneMode('prefix');
@@ -123,10 +126,21 @@ export function OrdersListPage() {
         searchPlaceholder={t('searchPlaceholder')}
         filters={
           <FilterPanel
-            active={Boolean(status !== undefined || phone || dateFrom || dateTo)}
+            active={Boolean(orderId || status !== undefined || phone || dateFrom || dateTo)}
             onClear={handleClearFilters}
           >
             <div className="space-y-3">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">{t('filters.orderId')}</label>
+                <AppInput
+                  value={orderId}
+                  onChange={(e) => {
+                    setOrderId(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder={t('filters.orderIdPlaceholder')}
+                />
+              </div>
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">{t('filters.status')}</label>
                 <AppSelect

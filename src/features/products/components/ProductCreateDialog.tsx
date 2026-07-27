@@ -33,7 +33,7 @@ export function ProductCreateDialog({ open, onOpenChange }: ProductCreateDialogP
       name: '',
       description: '',
       slug: '',
-      variations: [{ sku: '', price: '', barcode: '', images: [] }],
+      variations: [{ sku: '', name: '', price: '', barcode: '', images: [] }],
     },
   });
 
@@ -79,7 +79,7 @@ export function ProductCreateDialog({ open, onOpenChange }: ProductCreateDialogP
             <CreateButton
               size="sm"
               type="button"
-              onClick={() => append({ sku: '', price: '', barcode: '', images: [] })}
+              onClick={() => append({ sku: '', name: '', price: '', barcode: '', images: [] })}
             >
               <Plus className="size-4" />
             </CreateButton>
@@ -107,6 +107,22 @@ export function ProductCreateDialog({ open, onOpenChange }: ProductCreateDialogP
                   </IconButton>
                 )}
               </div>
+
+              <Controller
+                control={form.control}
+                name={`variations.${index}.name` as const}
+                render={({ field, fieldState }) => (
+                  <div className="space-y-1.5">
+                    <Label>{tVariant('name')}</Label>
+                    <AppInput {...field} aria-invalid={!!fieldState.error} />
+                    {fieldState.error && (
+                      <p role="alert" className="text-destructive text-sm">
+                        {fieldState.error.message}
+                      </p>
+                    )}
+                  </div>
+                )}
+              />
 
               <div className="grid grid-cols-2 gap-3">
                 <Controller

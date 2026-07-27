@@ -4,7 +4,7 @@ One line per still-open task, most recent date first. Per-task detail lives in e
 
 ## 2026-07-27
 
-Source: full-system business-requirements audit (Product, Customer, Order+concurrency, Audit Log, Inventory) — read-only, no fixes applied yet. 12 tasks opened; 6 fixed, 5 blocked on the paired SimpleShop backend task, rest still open. See [2026-07-27/PROGRESS.md](./2026-07-27/PROGRESS.md) for detail.
+Source: full-system business-requirements audit (Product, Customer, Order+concurrency, Audit Log, Inventory) — read-only, no fixes applied yet. 12 tasks opened; 6 fixed, 5 blocked on the paired SimpleShop backend task, rest still open. A second audit pass this date (SmartCommerce V3 Search/Variation/Cart-Stock checklist) opened Tasks 13-17 — all 5 resolved same day, paired with the corresponding SimpleShop backend tasks. See [2026-07-27/PROGRESS.md](./2026-07-27/PROGRESS.md) for detail.
 
 - [x] Task 1 — Order admin list/approve pages built from `localStorage`, not the real `SearchOrders` endpoint (`2026-07-27/Task1_order-list-uses-localstorage-not-search-api.md`) — fixed: `OrdersListPage`/`OrderApproveListPage` now use `searchOrders`/`useOrdersSearchQuery` with server-side pagination and filters. Update: backend added a customer-scoped `POST /orders/history` endpoint — `OrderHistoryListPage` migrated off local-orders too (`useOrderHistoryQuery`); `local-orders.store.ts` deleted, no client-only order-tracking store remains.
 - [x] Task 2 — Customer search by phone (prefix + suffix) has no UI at all (`2026-07-27/Task2_customer-phone-search-ui-missing.md`) — fixed: `UsersPage` gets a phone filter (input + starts-with/ends-with mode select) wired through `useUsersSearchQuery` to `filters: [{ field: 'phone', operator: 'sw'|'ew' }]`.
@@ -18,6 +18,11 @@ Source: full-system business-requirements audit (Product, Customer, Order+concur
 - [b] Task 10 — Render `Variant` once it exists on the backend; blocked on SimpleShop Task 5 (`2026-07-27/Task10_order-item-variant-display.md`).
 - [ ] Task 11 — `RebuildProductSearchIndex` frontend client is dead code (`2026-07-27/Task11_rebuild-search-index-dead-code.md`).
 - [x] Task 12 — Stale code comments claiming missing endpoints/fields (`2026-07-27/Task12_stale-code-comments-order-list-and-items.md`) — `OrdersListPage.tsx` part fixed via Task 1; `OrderItems.tsx` part corrected via Task 6.
+- [x] Task 13 — Order search UI has no Order ID filter (`2026-07-27/Task13_order-id-search-filter-missing.md`) — resolved.
+- [x] Task 14 — No screen has a Variation Name field (`2026-07-27/Task14_variation-name-ui-missing.md`) — resolved; order-line `productName` still shows Product Name pending a separate backend decision.
+- [x] Task 15 — Product List disables Add Cart on default variation only (`2026-07-27/Task15_product-list-add-cart-single-variation-only.md`) — resolved server-side, zero frontend code change needed.
+- [x] Task 16 — Product Detail has no per-variation stock UI (`2026-07-27/Task16_product-detail-no-per-variation-stock-ui.md`) — resolved; also fixed a real bug where a pre-selected default variation could bypass the picker's disabled protection.
+- [x] Task 17 — Add-to-cart/checkout swallow stock errors into generic toasts (`2026-07-27/Task17_add-to-cart-checkout-stock-error-handling-missing.md`) — resolved end-to-end.
 
 ## 2026-07-22
 

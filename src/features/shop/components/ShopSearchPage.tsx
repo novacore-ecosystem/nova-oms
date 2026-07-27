@@ -14,6 +14,7 @@ import { EntityHeader, FilterPanel } from '@/shared/entity';
 import { ProductGrid, ProductCard } from '@/shared/commerce';
 import { useSearchProductsQuery, ProductFilters } from '@/features/products';
 import { useAddCartItemMutation } from '@/features/cart';
+import { getInsufficientStockVariationIds } from '@/shared/types';
 import type { SearchProductsItemResponse, SearchProductsParams } from '@/services/product';
 
 const PAGE_SIZE = 12;
@@ -29,14 +30,24 @@ export function ShopSearchPage() {
   const [params, setParams] = useState<SearchProductsParams>({ page: 1, pageSize: PAGE_SIZE });
   const { data, isLoading, isError } = useSearchProductsQuery(params);
   const addItemMutation = useAddCartItemMutation();
+  /** Products whose default variation just sold out (Add Cart rejected it) since this page's search results loaded — merged with `isInStock` to disable the card's Add to Cart button. */
+  const [locallyOutOfStockProductIds, setLocallyOutOfStockProductIds] = useState<Set<string>>(
+    new Set(),
+  );
 
   async function handleAddToCart(product: SearchProductsItemResponse) {
     if (!product.defaultVariationId) return;
     try {
       await addItemMutation.mutateAsync({ variationId: product.defaultVariationId, quantity: 1 });
       toast.success(t('addedToCart'));
-    } catch {
-      toast.error(t('addToCartError'));
+    } catch (err) {
+      const insufficientIds = getInsufficientStockVariationIds(err);
+      if (insufficientIds?.includes(product.defaultVariationId)) {
+        setLocallyOutOfStockProductIds((prev) => new Set(prev).add(product.id));
+        toast.error(t('outOfStockError'));
+      } else {
+        toast.error(t('addToCartError'));
+      }
     }
   }
 
@@ -73,7 +84,11 @@ export function ShopSearchPage() {
                 actions={
                   <PrimaryButton
                     className="w-full"
-                    disabled={!product.defaultVariationId || product.isInStock === false}
+                    disabled={
+                      !product.defaultVariationId ||
+                      product.isInStock === false ||
+                      locallyOutOfStockProductIds.has(product.id)
+                    }
                     onClick={() => handleAddToCart(product)}
                   >
                     {t('addToCart')}

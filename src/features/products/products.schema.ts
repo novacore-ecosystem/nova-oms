@@ -22,6 +22,7 @@ const optionalNumericString = z
 /** Shared by add-variation and update-variation forms. */
 export const variationFormSchema = z.object({
   sku: z.string().min(1),
+  name: z.string().min(1),
   price: numericString('Price must be a number'),
   barcode: z.string().optional(),
   cost: optionalNumericString,

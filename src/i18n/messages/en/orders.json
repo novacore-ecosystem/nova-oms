@@ -13,6 +13,8 @@
   },
   "filters": {
     "status": "Status",
+    "orderId": "Order ID",
+    "orderIdPlaceholder": "Exact order ID...",
     "phone": "Customer phone",
     "phonePlaceholder": "Filter by phone number...",
     "phoneMode": "Match",

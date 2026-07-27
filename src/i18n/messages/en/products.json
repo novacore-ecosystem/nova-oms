@@ -66,6 +66,7 @@
   "variants": {
     "addButton": "Add variation",
     "table": {
+      "name": "Name",
       "sku": "SKU",
       "price": "Price",
       "status": "Status",
@@ -76,6 +77,7 @@
     "formDialog": {
       "createTitle": "Add variation",
       "editTitle": "Edit variation",
+      "name": "Variation name",
       "sku": "SKU",
       "price": "Price",
       "barcode": "Barcode",

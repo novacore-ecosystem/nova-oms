@@ -159,7 +159,7 @@ export function EditOrderItemsForm({ orderId, items, onDone }: EditOrderItemsFor
           const productName = form.watch(`items.${index}.productName`);
           const variationOptions = (variationsByProduct[productId] ?? []).map((v) => ({
             value: v.id,
-            label: v.sku ?? v.id,
+            label: v.name ?? v.sku ?? v.id,
           }));
           return (
             <div key={field.id} className="space-y-2 rounded-md border p-3">
@@ -258,7 +258,7 @@ export function EditOrderItemsForm({ orderId, items, onDone }: EditOrderItemsFor
               <AppSelect
                 options={(pickerProduct.variations ?? []).map((v) => ({
                   value: v.id,
-                  label: v.sku ?? v.id,
+                  label: v.name ?? v.sku ?? v.id,
                 }))}
                 value={pickerVariationId}
                 onValueChange={setPickerVariationId}

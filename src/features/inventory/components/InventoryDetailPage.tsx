@@ -42,7 +42,7 @@ export function InventoryDetailPage({ inventoryId }: { inventoryId: string }) {
 
   const variation = product?.variations?.find((v) => v.id === record.productVariationId);
   const productName = product?.name ?? product?.code ?? record.productId;
-  const variationLabel = variation?.sku ?? record.productVariationId;
+  const variationLabel = variation?.name ?? variation?.sku ?? record.productVariationId;
   const warehouseName = warehouse?.name ?? warehouse?.code ?? record.warehouseId;
 
   return (

@@ -12,10 +12,12 @@
   "continueShopping": "Continue shopping",
   "back": "Back",
   "continueButton": "Continue",
+  "insufficientStockNotice": "One or more items no longer have enough stock. Edit your cart to remove or reduce them before continuing.",
   "toast": {
     "success": "Order placed successfully.",
     "error": "Couldn't place the order.",
-    "conflict": "Your cart changed — please review it before placing the order again."
+    "conflict": "Your cart changed — please review it before placing the order again.",
+    "insufficientStock": "One or more items sold out since you started checking out — please review your cart."
   },
   "steps": {
     "cart": "Cart",

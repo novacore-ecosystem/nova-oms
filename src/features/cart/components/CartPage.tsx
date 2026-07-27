@@ -4,6 +4,7 @@ import { Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import {
+  AppBadge,
   AppCard,
   AppCardContent,
   AppEmpty,
@@ -43,6 +44,7 @@ export function CartPage() {
   }
 
   const items = cart?.items ?? [];
+  const hasInsufficientStock = items.some((item) => item.isInsufficientStock);
 
   if (items.length === 0) {
     return (
@@ -80,6 +82,11 @@ export function CartPage() {
                   <p className="text-sm font-medium">
                     <ProductPrice value={item.unitPrice} />
                   </p>
+                  {item.isInsufficientStock ? (
+                    <AppBadge variant="destructive" className="mt-1">
+                      {t('insufficientStock', { available: item.availableStock })}
+                    </AppBadge>
+                  ) : null}
                 </div>
                 <QuantitySelector
                   value={item.quantity}
@@ -98,15 +105,24 @@ export function CartPage() {
           ))}
         </div>
 
-        <div>
+        <div className="space-y-2">
           <CartSummary
             items={items}
             action={
-              <PrimaryButton className="w-full" onClick={() => router.push('/checkout')}>
+              <PrimaryButton
+                className="w-full"
+                disabled={hasInsufficientStock}
+                onClick={() => router.push('/checkout')}
+              >
                 {t('proceedToCheckout')}
               </PrimaryButton>
             }
           />
+          {hasInsufficientStock ? (
+            <p role="alert" className="text-destructive text-sm">
+              {t('insufficientStockNotice')}
+            </p>
+          ) : null}
         </div>
       </div>
     </div>

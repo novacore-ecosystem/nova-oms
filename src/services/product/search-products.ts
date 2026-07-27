@@ -30,7 +30,11 @@ export interface SearchProductsItemResponse {
   /** Free-text status (e.g. "Active"/"Inactive"/"Discontinued"). */
   status: string | null;
   updatedAt: string;
-  /** Null when there's no default variation, or Inventory Service couldn't be reached for this page (fail-open). */
+  /**
+   * True when ANY Active variation has stock (not just the default one — backend aggregates
+   * across every variation). Null when the product has no Active variations, or Inventory
+   * Service couldn't be reached for this page (fail-open).
+   */
   isInStock: boolean | null;
 }
 

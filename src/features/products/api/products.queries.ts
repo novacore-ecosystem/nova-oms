@@ -93,6 +93,7 @@ function invalidateProduct(queryClient: ReturnType<typeof useQueryClient>, produ
 function toVariationRequest(values: VariationFormValues) {
   return {
     sku: values.sku,
+    name: values.name,
     price: Number(values.price),
     barcode: values.barcode || undefined,
     cost: values.cost ? Number(values.cost) : undefined,

@@ -56,7 +56,7 @@ export function StockPage() {
 
   const variationOptions = (selectedProduct?.variations ?? []).map((v) => ({
     value: v.id,
-    label: v.sku ?? v.id,
+    label: v.name ?? v.sku ?? v.id,
   }));
 
   // --- Section 2: paginated, warehouse-filterable inventory records ---
@@ -100,14 +100,15 @@ export function StockPage() {
         const variation = product?.variations?.find(
           (v) => v.id === row.original.productVariationId,
         );
+        const variationLabel = variation?.name ?? variation?.sku;
         return (
           <div>
             <div className="font-medium">
               {product?.name ?? product?.code ?? row.original.productId}
             </div>
-            {variation?.sku ? (
+            {variationLabel ? (
               <div className="text-muted-foreground text-xs">
-                {tSummary('variant')}: {variation.sku}
+                {tSummary('variant')}: {variationLabel}
               </div>
             ) : null}
           </div>

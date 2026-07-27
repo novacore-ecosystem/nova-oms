@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
@@ -16,9 +17,10 @@ import {
 import { EntityHeader, EntityMetadata } from '@/shared/entity';
 import { useAppForm, Form, FormField } from '@/shared/forms';
 import { CheckoutSummary } from '@/shared/commerce';
-import { useCartQuery } from '@/features/cart';
+import { useCartQuery, cartKeys } from '@/features/cart';
 import { useCurrentUserQuery, toSessionUser } from '@/features/auth';
 import { isApiError } from '@/shared/lib/api/types';
+import { getInsufficientStockVariationIds } from '@/shared/types';
 import { useCreateOrderMutation } from '../api/checkout.queries';
 import { checkoutOwnerSchema, type CheckoutOwnerFormValues } from '../checkout.schema';
 import type { CartItemResponse, CreateOrderResponse } from '@/services/order';
@@ -63,6 +65,7 @@ function CartReviewStep({
   onEditCart: () => void;
 }) {
   const t = useTranslations('checkout');
+  const hasInsufficientStock = items.some((item) => item.isInsufficientStock);
 
   return (
     <div className="grid gap-6 lg:grid-cols-3">
@@ -70,7 +73,12 @@ function CartReviewStep({
         <CheckoutSummary items={items} />
       </div>
       <div className="space-y-2">
-        <PrimaryButton className="w-full" onClick={onContinue}>
+        {hasInsufficientStock ? (
+          <p role="alert" className="text-destructive text-sm">
+            {t('insufficientStockNotice')}
+          </p>
+        ) : null}
+        <PrimaryButton className="w-full" disabled={hasInsufficientStock} onClick={onContinue}>
           {t('continueButton')}
         </PrimaryButton>
         <SecondaryButton className="w-full" onClick={onEditCart}>
@@ -141,6 +149,7 @@ function ConfirmStep({
   placing: boolean;
 }) {
   const t = useTranslations('checkout');
+  const hasInsufficientStock = items.some((item) => item.isInsufficientStock);
 
   return (
     <div className="grid gap-6 lg:grid-cols-3">
@@ -162,7 +171,17 @@ function ConfirmStep({
         <CheckoutSummary items={items} />
       </div>
       <div className="space-y-2">
-        <PrimaryButton className="w-full" loading={placing} onClick={onPlaceOrder}>
+        {hasInsufficientStock ? (
+          <p role="alert" className="text-destructive text-sm">
+            {t('insufficientStockNotice')}
+          </p>
+        ) : null}
+        <PrimaryButton
+          className="w-full"
+          loading={placing}
+          disabled={hasInsufficientStock}
+          onClick={onPlaceOrder}
+        >
           {t('placeOrder')}
         </PrimaryButton>
         <SecondaryButton className="w-full" disabled={placing} onClick={onBack}>
@@ -176,6 +195,7 @@ function ConfirmStep({
 export function CheckoutPage() {
   const t = useTranslations('checkout');
   const router = useRouter();
+  const queryClient = useQueryClient();
   const { data: cart, isLoading: cartLoading, isError: cartIsError } = useCartQuery();
   const { data: user, isLoading: userLoading } = useCurrentUserQuery();
   const createOrderMutation = useCreateOrderMutation();
@@ -261,7 +281,16 @@ export function CheckoutPage() {
       setPlacedOrder(result);
       toast.success(t('toast.success'));
     } catch (err) {
-      if (isApiError(err) && err.status === 409) {
+      if (getInsufficientStockVariationIds(err)) {
+        // Last-line defense: the review/confirm steps already block on the cart's own
+        // isInsufficientStock flags, but stock can still change in the moments between
+        // loading the cart and this request landing. Invalidate + send the user back to
+        // the cart step so useCartQuery refetches and re-marks affected lines live from
+        // Inventory (the `items` this component holds are otherwise a stale snapshot).
+        queryClient.invalidateQueries({ queryKey: cartKeys.all });
+        toast.error(t('toast.insufficientStock'));
+        setStep('cart');
+      } else if (isApiError(err) && err.status === 409) {
         toast.error(t('toast.conflict'));
       } else {
         toast.error(t('toast.error'));

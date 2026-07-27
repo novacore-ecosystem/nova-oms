@@ -5,6 +5,7 @@ import type { ProductVariationResponse } from './get-product';
 /** Shared shape between `AddVariationRequest` and `CreateProductVariationRequest`. */
 export interface VariationInput {
   sku: string;
+  name: string;
   price: number;
   barcode?: string;
   cost?: number;

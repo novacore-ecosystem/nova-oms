@@ -37,6 +37,8 @@ export function useOrderQuery(orderId: string) {
 export interface OrdersSearchParams {
   /** Free-text match against customerName — the only keyword-searchable field. */
   keyword?: string;
+  /** Exact match only (`eq`) — the backend's `id` field allows no other operator. */
+  orderId?: string;
   status?: OrderStatus;
   phone?: string;
   /** 'prefix' → `sw` (starts-with), 'suffix' → `ew` (ends-with). Both are indexed server-side (UsePhoneSearch). */
@@ -68,6 +70,9 @@ export function useOrdersSearchQuery(params: OrdersSearchParams) {
     queryKey: orderKeys.search(params),
     queryFn: () => {
       const filters: CriteriaFilter[] = [];
+      if (params.orderId?.trim()) {
+        filters.push({ field: 'id', operator: 'eq', value: params.orderId.trim() });
+      }
       if (params.status !== undefined) {
         filters.push({
           field: 'status',

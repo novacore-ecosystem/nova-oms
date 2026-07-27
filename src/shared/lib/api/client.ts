@@ -43,6 +43,7 @@ function toApiError(
     code: envelope?.messageCode ?? 'UNKNOWN_ERROR',
     message: envelope?.message ?? fallbackMessage,
     status,
+    details: envelope?.details ?? undefined,
   };
 }
 
