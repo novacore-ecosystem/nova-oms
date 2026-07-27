@@ -6,6 +6,7 @@
   "table": {
     "orderId": "Order ID",
     "customerName": "Customer",
+    "phone": "Phone",
     "status": "Status",
     "total": "Total",
     "createdAt": "Created"
@@ -14,6 +15,9 @@
     "status": "Status",
     "phone": "Customer phone",
     "phonePlaceholder": "Filter by phone number...",
+    "phoneMode": "Match",
+    "phoneModePrefix": "Starts with",
+    "phoneModeSuffix": "Ends with",
     "dateFrom": "From",
     "dateTo": "To",
     "sort": "Sort by"

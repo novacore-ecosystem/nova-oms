@@ -37,6 +37,8 @@ export interface OrdersSearchParams {
   keyword?: string;
   status?: OrderStatus;
   phone?: string;
+  /** 'prefix' → `sw` (starts-with), 'suffix' → `ew` (ends-with). Both are indexed server-side (UsePhoneSearch). */
+  phoneMode?: 'prefix' | 'suffix';
   createdFrom?: string;
   createdTo?: string;
   sortBy?: 'customerName' | 'status' | 'createdAt';
@@ -72,7 +74,11 @@ export function useOrdersSearchQuery(params: OrdersSearchParams) {
         });
       }
       if (params.phone?.trim()) {
-        filters.push({ field: 'phone', operator: 'eq', value: params.phone.trim() });
+        filters.push({
+          field: 'phone',
+          operator: params.phoneMode === 'suffix' ? 'ew' : 'sw',
+          value: params.phone.trim(),
+        });
       }
       if (params.createdFrom) {
         filters.push({ field: 'createdAt', operator: 'gte', value: params.createdFrom });

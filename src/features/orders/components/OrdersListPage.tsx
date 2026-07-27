@@ -17,6 +17,9 @@ const PAGE_SIZE = 10;
 
 type SortKey = 'createdAt-desc' | 'createdAt-asc';
 
+/** Sentinel item value for "no status filter" — Radix Select can't represent a real selection with an empty string. */
+const ANY_STATUS = '__any__';
+
 export function OrdersListPage() {
   const t = useTranslations('orders');
   const tCommon = useTranslations('common.actions');
@@ -28,6 +31,7 @@ export function OrdersListPage() {
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState<OrderStatus | undefined>(undefined);
   const [phone, setPhone] = useState('');
+  const [phoneMode, setPhoneMode] = useState<'prefix' | 'suffix'>('prefix');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
   const [sort, setSort] = useState<SortKey>('createdAt-desc');
@@ -38,6 +42,7 @@ export function OrdersListPage() {
     keyword: search || undefined,
     status,
     phone: phone || undefined,
+    phoneMode,
     createdFrom: dateFrom ? new Date(dateFrom).toISOString() : undefined,
     createdTo: dateTo ? new Date(`${dateTo}T23:59:59.999`).toISOString() : undefined,
     sortBy: 'createdAt',
@@ -47,18 +52,34 @@ export function OrdersListPage() {
   });
 
   const statusOptions = useMemo(
-    () =>
-      (Object.values(OrderStatus) as OrderStatus[]).map((value) => ({
+    () => [
+      { value: ANY_STATUS, label: t('anyStatus') },
+      ...(Object.values(OrderStatus) as OrderStatus[]).map((value) => ({
         value: String(value),
         label: tStatus(ORDER_STATUS_LABEL_KEYS[value]),
       })),
-    [tStatus],
+    ],
+    [t, tStatus],
   );
+
+  const phoneModeOptions = [
+    { value: 'prefix', label: t('filters.phoneModePrefix') },
+    { value: 'suffix', label: t('filters.phoneModeSuffix') },
+  ];
 
   const sortOptions: { value: SortKey; label: string }[] = [
     { value: 'createdAt-desc', label: t('sortOptions.createdAtDesc') },
     { value: 'createdAt-asc', label: t('sortOptions.createdAtAsc') },
   ];
+
+  function handleClearFilters() {
+    setStatus(undefined);
+    setPhone('');
+    setPhoneMode('prefix');
+    setDateFrom('');
+    setDateTo('');
+    setPage(1);
+  }
 
   const selectedCount = Object.values(rowSelection).filter(Boolean).length;
 
@@ -69,6 +90,7 @@ export function OrdersListPage() {
   const columns: ColumnDef<SearchOrdersItemResponse>[] = [
     { accessorKey: 'id', header: t('table.orderId') },
     { accessorKey: 'customerName', header: t('table.customerName') },
+    { accessorKey: 'customerPhone', header: t('table.phone') },
     {
       id: 'status',
       header: t('table.status'),
@@ -100,18 +122,20 @@ export function OrdersListPage() {
         }}
         searchPlaceholder={t('searchPlaceholder')}
         filters={
-          <FilterPanel active={Boolean(status !== undefined || phone || dateFrom || dateTo)}>
+          <FilterPanel
+            active={Boolean(status !== undefined || phone || dateFrom || dateTo)}
+            onClear={handleClearFilters}
+          >
             <div className="space-y-3">
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">{t('filters.status')}</label>
                 <AppSelect
                   options={statusOptions}
-                  value={status !== undefined ? String(status) : undefined}
+                  value={status !== undefined ? String(status) : ANY_STATUS}
                   onValueChange={(v) => {
-                    setStatus(v ? (Number(v) as OrderStatus) : undefined);
+                    setStatus(v === ANY_STATUS ? undefined : (Number(v) as OrderStatus));
                     setPage(1);
                   }}
-                  placeholder={t('anyStatus')}
                 />
               </div>
               <div className="space-y-1.5">
@@ -123,6 +147,17 @@ export function OrdersListPage() {
                     setPage(1);
                   }}
                   placeholder={t('filters.phonePlaceholder')}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">{t('filters.phoneMode')}</label>
+                <AppSelect
+                  options={phoneModeOptions}
+                  value={phoneMode}
+                  onValueChange={(v) => {
+                    setPhoneMode(v as 'prefix' | 'suffix');
+                    setPage(1);
+                  }}
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
