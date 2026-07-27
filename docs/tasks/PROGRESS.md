@@ -4,20 +4,20 @@ One line per still-open task, most recent date first. Per-task detail lives in e
 
 ## 2026-07-27
 
-Source: full-system business-requirements audit (Product, Customer, Order+concurrency, Audit Log, Inventory) — read-only, no fixes applied yet. 12 tasks opened; 3 fixed, 5 blocked on the paired SimpleShop backend task, rest still open. See [2026-07-27/PROGRESS.md](./2026-07-27/PROGRESS.md) for detail.
+Source: full-system business-requirements audit (Product, Customer, Order+concurrency, Audit Log, Inventory) — read-only, no fixes applied yet. 12 tasks opened; 6 fixed, 5 blocked on the paired SimpleShop backend task, rest still open. See [2026-07-27/PROGRESS.md](./2026-07-27/PROGRESS.md) for detail.
 
 - [x] Task 1 — Order admin list/approve pages built from `localStorage`, not the real `SearchOrders` endpoint (`2026-07-27/Task1_order-list-uses-localstorage-not-search-api.md`) — fixed: `OrdersListPage`/`OrderApproveListPage` now use `searchOrders`/`useOrdersSearchQuery` with server-side pagination and filters; `OrderHistoryListPage` intentionally kept on local-orders (customer route, `SearchOrders` is Admin-only).
 - [x] Task 2 — Customer search by phone (prefix + suffix) has no UI at all (`2026-07-27/Task2_customer-phone-search-ui-missing.md`) — fixed: `UsersPage` gets a phone filter (input + starts-with/ends-with mode select) wired through `useUsersSearchQuery` to `filters: [{ field: 'phone', operator: 'sw'|'ew' }]`.
 - [x] Task 3 — Order edit UI missing item-update and delete (`2026-07-27/Task3_order-edit-missing-item-update-and-delete.md`) — fixed: new `update-order`/`delete-order` clients; `OrderDetailPage` gets admin-only Delete (Pending/Cancelled) and Pending-only "Edit items" (new `EditOrderItemsForm`). Surfaced a backend-contract gap: `GetOrderResponse.items` has no `variationId`, so existing lines are re-resolved via `getProduct` and default to the product's `isDefault` variation.
 - [b] Task 4 — No conflict-resolution UI for concurrent order edits; blocked on SimpleShop Task 2 (`2026-07-27/Task4_order-concurrency-conflict-ui-missing.md`).
 - [b] Task 5 — Customer delete button permanently disabled; blocked on SimpleShop Task 1 (`2026-07-27/Task5_customer-delete-button-disabled.md`).
-- [ ] Task 6 — Order Detail line items omit the Discount column (`2026-07-27/Task6_order-detail-discount-column-missing.md`).
-- [ ] Task 7 — Order list table shows raw `customerId` instead of `customerName` (`2026-07-27/Task7_order-list-shows-customerid-not-name.md`).
+- [x] Task 6 — Order Detail line items omit the Discount column (`2026-07-27/Task6_order-detail-discount-column-missing.md`) — fixed: added a Discount column to `OrderItems.tsx`, corrected its stale doc comment.
+- [x] Task 7 — Order list table shows raw `customerId` instead of `customerName` (`2026-07-27/Task7_order-list-shows-customerid-not-name.md`) — fixed in `OrdersListPage.tsx`; also fixed the identical bug in `OrderApproveListPage.tsx`, found during implementation.
 - [b] Task 8 — Audit trail dialog's client-side pagination workaround will silently miss data at scale; blocked on SimpleShop Task 6 (`2026-07-27/Task8_audit-trail-dialog-client-side-pagination-risk.md`).
 - [b] Task 9 — Display `TotalQuantity` once it exists on the backend; blocked on SimpleShop Task 4 (`2026-07-27/Task9_order-total-quantity-display.md`).
 - [b] Task 10 — Render `Variant` once it exists on the backend; blocked on SimpleShop Task 5 (`2026-07-27/Task10_order-item-variant-display.md`).
 - [ ] Task 11 — `RebuildProductSearchIndex` frontend client is dead code (`2026-07-27/Task11_rebuild-search-index-dead-code.md`).
-- [~] Task 12 — Stale code comments claiming missing endpoints/fields (`2026-07-27/Task12_stale-code-comments-order-list-and-items.md`) — `OrdersListPage.tsx` part fixed via Task 1; `OrderItems.tsx` part still blocked on Task 6.
+- [x] Task 12 — Stale code comments claiming missing endpoints/fields (`2026-07-27/Task12_stale-code-comments-order-list-and-items.md`) — `OrdersListPage.tsx` part fixed via Task 1; `OrderItems.tsx` part corrected via Task 6.
 
 ## 2026-07-22
 

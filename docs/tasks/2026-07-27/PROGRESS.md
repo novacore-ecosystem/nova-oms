@@ -9,13 +9,13 @@ Source: full-system business-requirements audit covering Product, Customer, Orde
 - [x] **Task 3 — Order edit UI only supports owner info.** Fixed: new `update-order.ts`/`delete-order.ts` clients; `OrderDetailPage` gets an admin-only Delete action (Pending/Cancelled only, with confirmation) and a Pending-only "Edit items" action opening the new `EditOrderItemsForm`. Surfaced a real backend-contract gap along the way — `GetOrderResponse.items` has no `variationId`, so existing lines have to be re-resolved via `getProduct` and defaulted to the product's `isDefault` variation, editable by the admin if that guess is wrong.
 - [b] **Task 4 — No conflict-resolution UI for concurrent order edits.** Blocked on SimpleShop Task 2 (version token must exist in the contract first).
 - [b] **Task 5 — Customer delete button permanently disabled.** Blocked on SimpleShop Task 1.
-- [ ] **Task 6 — Order Detail line items omit the Discount column**, despite it already being fetched from the API.
-- [ ] **Task 7 — Order list table shows raw `customerId` instead of `customerName`.**
+- [x] **Task 6 — Order Detail line items omit the Discount column**, despite it already being fetched from the API. Fixed: added a Discount column to `OrderItems.tsx`, corrected its stale doc comment.
+- [x] **Task 7 — Order list table shows raw `customerId` instead of `customerName`.** Fixed in `OrdersListPage.tsx`; also fixed the same bug in `OrderApproveListPage.tsx` (found during implementation, same DTO/root cause).
 - [b] **Task 8 — Audit trail dialog's client-side pagination workaround will silently miss data at scale.** Blocked on SimpleShop Task 6 for the real fix; the stray `console.log` cleanup is unblocked.
 - [b] **Task 9 — Display `TotalQuantity` once it exists on the backend.** Blocked on SimpleShop Task 4.
 - [b] **Task 10 — Render `Variant` once it exists on the backend OrderItem DTO.** Blocked on SimpleShop Task 5.
 - [ ] **Task 11 — `RebuildProductSearchIndex` frontend client is dead code** (never called from any component).
-- [~] **Task 12 — Stale code comments** claiming endpoints/fields don't exist when they now do (or partially do). `OrdersListPage.tsx` comment gone via Task 1; `OrderItems.tsx` comment still blocked on Task 6.
+- [x] **Task 12 — Stale code comments** claiming endpoints/fields don't exist when they now do (or partially do). `OrdersListPage.tsx` comment gone via Task 1; `OrderItems.tsx` comment corrected via Task 6.
 
 ## Cross-repo dependencies
 

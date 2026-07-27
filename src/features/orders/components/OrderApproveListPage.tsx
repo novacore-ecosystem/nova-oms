@@ -81,7 +81,7 @@ export function OrderApproveListPage() {
 
   const columns: ColumnDef<SearchOrdersItemResponse>[] = [
     { accessorKey: 'id', header: t('table.orderId') },
-    { accessorKey: 'customerId', header: t('table.customerId') },
+    { accessorKey: 'customerName', header: t('table.customerName') },
     {
       id: 'status',
       header: t('table.status'),

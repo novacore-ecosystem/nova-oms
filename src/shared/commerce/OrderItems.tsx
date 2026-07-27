@@ -19,8 +19,8 @@ export interface OrderItemsProps {
 /**
  * Line-item table extracted from OrderDetailPage so any future order-related
  * screen (e.g. a printable order summary) can reuse it. Only shows what
- * `GetOrderResponse.items` actually has — no variant/discount columns, since
- * neither exists on this DTO (see docs/modules/order-management.md).
+ * `GetOrderResponse.items` actually has — no variant column, since it
+ * doesn't exist on this DTO yet (see docs/modules/order-management.md).
  */
 export function OrderItems({ items }: OrderItemsProps) {
   const t = useTranslations('commerce.orderItems');
@@ -33,6 +33,7 @@ export function OrderItems({ items }: OrderItemsProps) {
             <AppTableHead>{t('product')}</AppTableHead>
             <AppTableHead>{t('unitPrice')}</AppTableHead>
             <AppTableHead>{t('quantity')}</AppTableHead>
+            <AppTableHead>{t('discount')}</AppTableHead>
             <AppTableHead>{t('lineTotal')}</AppTableHead>
           </AppTableRow>
         </AppTableHeader>
@@ -44,6 +45,9 @@ export function OrderItems({ items }: OrderItemsProps) {
                 <ProductPrice value={item.unitPrice} />
               </AppTableCell>
               <AppTableCell>{item.quantity}</AppTableCell>
+              <AppTableCell>
+                <ProductPrice value={item.discount} />
+              </AppTableCell>
               <AppTableCell>
                 <ProductPrice value={item.lineTotal} />
               </AppTableCell>

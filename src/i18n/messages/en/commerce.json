@@ -41,6 +41,7 @@
     "product": "Product",
     "unitPrice": "Unit price",
     "quantity": "Quantity",
+    "discount": "Discount",
     "lineTotal": "Line total"
   },
   "orderCustomer": {

@@ -1,6 +1,6 @@
 # Task 12: Stale code comments claiming missing endpoints
 
-**Status:** Partially done — `OrdersListPage.tsx:23`'s stale comment is gone as a side effect of Task 1's rewrite (the `useLocalOrdersQuery` call it was attached to no longer exists on that page). `OrderItems.tsx:22-23` is still open, blocked on Task 6 landing as originally scoped.
+**Status:** Fixed — `OrdersListPage.tsx:23`'s stale comment was gone as a side effect of Task 1's rewrite (the `useLocalOrdersQuery` call it was attached to no longer exists on that page). `OrderItems.tsx:22-23` was corrected alongside Task 6 — now only claims Variant is missing, not Discount.
 
 ## Source
 

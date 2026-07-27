@@ -1,6 +1,12 @@
 # Task 6: Order Detail line items omit the Discount column
 
-**Status:** Open.
+**Status:** Fixed.
+
+## Resolution
+
+Added a Discount column to `OrderItems.tsx` (`shared/commerce`), rendered via the existing `ProductPrice` component (already handles `undefined` gracefully with "—"). Also corrected the component's stale doc comment — it now only claims Variant is missing from the DTO, not Discount too. New i18n key: `commerce.orderItems.discount`.
+
+Verified with `tsc --noEmit`, `eslint`, `prettier --check`.
 
 ## Source
 

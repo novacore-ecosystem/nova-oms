@@ -5,7 +5,7 @@
   "anyStatus": "Any status",
   "table": {
     "orderId": "Order ID",
-    "customerId": "Customer ID",
+    "customerName": "Customer",
     "status": "Status",
     "total": "Total",
     "createdAt": "Created"
@@ -83,7 +83,7 @@
     "cancelConfirmConfirm": "Cancel order",
     "table": {
       "orderId": "Order ID",
-      "customerId": "Customer ID",
+      "customerName": "Customer",
       "status": "Status",
       "total": "Total",
       "createdAt": "Created"

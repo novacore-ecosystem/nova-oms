@@ -1,6 +1,12 @@
 # Task 7: Order list table shows raw customerId instead of customerName
 
-**Status:** Open.
+**Status:** Fixed.
+
+## Resolution
+
+Switched the customer column from `customerId` to `customerName` in `OrdersListPage.tsx`. Also fixed the identical issue in `OrderApproveListPage.tsx`, which wasn't named in this task's scope but has the exact same bug against the same `SearchOrdersItemResponse` DTO. i18n: `table.customerId` → `table.customerName` in both `orders.table` and `orders.approve.table`.
+
+Verified with `tsc --noEmit`, `eslint`, `prettier --check`.
 
 ## Source
 
