@@ -1,8 +1,8 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AppRole, createUser, getUser, searchUsers, updateUser } from '@/services/user';
 import { CURRENT_USER_QUERY_KEY } from '@/features/auth';
+import { AppRole, createUser, getUser, searchUsers, updateUser } from '@/services/user';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { CreateUserFormValues, UpdateUserFormValues } from '../users.schema';
 
 export const userKeys = {
@@ -22,7 +22,7 @@ export function useUserQuery(userId: string) {
 
 export interface UsersSearchParams {
   /** 'admin' matches Root + Admin (role != User); 'user' matches User only. */
-  roleTab: 'admin' | 'user';
+  roleTab: AppRole;
   search?: string;
   phone?: string;
   /** 'prefix' → `sw` (starts-with), 'suffix' → `ew` (ends-with). Both are indexed server-side. */
@@ -40,7 +40,7 @@ export function useUsersSearchQuery(params: UsersSearchParams) {
         filters: [
           {
             field: 'role',
-            operator: params.roleTab === 'user' ? 'eq' : 'ne',
+            operator: params.roleTab === AppRole.User ? 'eq' : 'ne',
             value: AppRole.User,
           },
           ...(params.phone?.trim()

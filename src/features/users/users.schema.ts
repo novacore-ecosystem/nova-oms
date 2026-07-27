@@ -12,6 +12,7 @@ export const createUserSchema = z.object({
   firstName: z.string().min(1),
   lastName: z.string().min(1),
   tempPassword: z.string().min(8).optional().or(z.literal('')),
+  roles: z.array(z.string()),
 });
 
 export type CreateUserFormValues = z.infer<typeof createUserSchema>;

@@ -1,13 +1,15 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { AppRole } from '@/services/user';
 import { AppModal } from '@/shared/ui';
+import { useTranslations } from 'next-intl';
+import type { UpdateUserFormValues } from '../users.schema';
 import { CreateUserForm } from './CreateUserForm';
 import { EditUserForm } from './EditUserForm';
-import type { UpdateUserFormValues } from '../users.schema';
 
 export type UserFormDialogState =
-  { mode: 'create' } | { mode: 'edit'; userId: string; defaultValues: UpdateUserFormValues };
+  | { mode: 'create'; role: AppRole }
+  | { mode: 'edit'; userId: string; defaultValues: UpdateUserFormValues };
 
 export interface UserFormDialogProps {
   state: UserFormDialogState | null;
@@ -26,7 +28,7 @@ export function UserFormDialog({ state, onOpenChange }: UserFormDialogProps) {
       description={isCreate ? t('createDialog.description') : t('editDialog.description')}
     >
       {state?.mode === 'create' ? (
-        <CreateUserForm onDone={() => onOpenChange(false)} />
+        <CreateUserForm tabRole={state.role} onDone={() => onOpenChange(false)} />
       ) : state?.mode === 'edit' ? (
         <EditUserForm
           userId={state.userId}

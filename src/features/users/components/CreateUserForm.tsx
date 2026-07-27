@@ -1,16 +1,18 @@
 'use client';
 
+import { AppRole } from '@/services/user';
+import { Form, FormField, useAppForm } from '@/shared/forms';
+import { CancelButton, SubmitButton, toast } from '@/shared/ui';
 import { useTranslations } from 'next-intl';
-import { useAppForm, Form, FormField } from '@/shared/forms';
-import { SubmitButton, CancelButton, toast } from '@/shared/ui';
-import { createUserSchema, type CreateUserFormValues } from '../users.schema';
 import { useCreateUserMutation } from '../api/users.queries';
+import { createUserSchema, type CreateUserFormValues } from '../users.schema';
 
 export interface CreateUserFormProps {
+  tabRole: AppRole;
   onDone: () => void;
 }
 
-export function CreateUserForm({ onDone }: CreateUserFormProps) {
+export function CreateUserForm({ tabRole, onDone }: CreateUserFormProps) {
   const t = useTranslations('users');
   const tCommon = useTranslations('common.actions');
   const createMutation = useCreateUserMutation();
@@ -24,6 +26,7 @@ export function CreateUserForm({ onDone }: CreateUserFormProps) {
       firstName: '',
       lastName: '',
       tempPassword: '',
+      roles: [tabRole],
     },
   });
 

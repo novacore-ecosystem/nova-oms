@@ -1,32 +1,32 @@
 'use client';
 
-import { useState } from 'react';
-import { useTranslations } from 'next-intl';
-import type { ColumnDef } from '@tanstack/react-table';
+import type { SearchUsersItemResponse } from '@/services/user';
+import { AppRole, UserStatus } from '@/services/user';
 import {
-  AppDataTable,
+  AuditTrailDialog,
+  EntityHeader,
+  EntityStatusBadge,
+  EntityToolbar,
+  FilterPanel,
+} from '@/shared/entity';
+import {
   AppBadge,
+  AppDataTable,
   AppInput,
   AppSelect,
   AppTabs,
+  AppTabsContent,
   AppTabsList,
   AppTabsTrigger,
-  AppTabsContent,
   AppTooltip,
   CreateButton,
-  IconButton,
   DeleteButton,
+  IconButton,
 } from '@/shared/ui';
-import {
-  EntityHeader,
-  EntityToolbar,
-  EntityStatusBadge,
-  AuditTrailDialog,
-  FilterPanel,
-} from '@/shared/entity';
+import type { ColumnDef } from '@tanstack/react-table';
 import { Pencil, ShieldAlert } from 'lucide-react';
-import type { SearchUsersItemResponse } from '@/services/user';
-import { UserStatus } from '@/services/user';
+import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { useUsersSearchQuery } from '../api/users.queries';
 import { UserFormDialog, type UserFormDialogState } from './UserFormDialog';
 
@@ -39,7 +39,7 @@ const USER_STATUS_LABELS: Record<string, string> = {
 };
 
 interface UserRoleTableProps {
-  roleTab: 'admin' | 'user';
+  roleTab: AppRole;
   onEdit: (user: SearchUsersItemResponse) => void;
   onAudit: (userId: string) => void;
 }
@@ -174,6 +174,7 @@ function UserRoleTable({ roleTab, onEdit, onAudit }: UserRoleTableProps) {
 export function UsersPage() {
   const t = useTranslations('users');
   const tCommon = useTranslations('common.actions');
+  const [tabRole, setTabRole] = useState<AppRole>(AppRole.Admin);
   const [formState, setFormState] = useState<UserFormDialogState | null>(null);
   const [auditUserId, setAuditUserId] = useState<string | null>(null);
 
@@ -194,7 +195,7 @@ export function UsersPage() {
       <EntityHeader
         title={t('title')}
         actions={
-          <CreateButton onClick={() => setFormState({ mode: 'create' })}>
+          <CreateButton onClick={() => setFormState({ mode: 'create', role: tabRole })}>
             {tCommon('create')}
           </CreateButton>
         }
@@ -202,16 +203,20 @@ export function UsersPage() {
 
       <p className="text-muted-foreground text-sm">{t('rolesSnapshotNote')}</p>
 
-      <AppTabs defaultValue="admin">
+      <AppTabs defaultValue={AppRole.Admin}>
         <AppTabsList>
-          <AppTabsTrigger value="admin">{t('tabs.admin')}</AppTabsTrigger>
-          <AppTabsTrigger value="user">{t('tabs.user')}</AppTabsTrigger>
+          <AppTabsTrigger value={AppRole.Admin} onClick={() => setTabRole(AppRole.Admin)}>
+            {t('tabs.admin')}
+          </AppTabsTrigger>
+          <AppTabsTrigger value={AppRole.User} onClick={() => setTabRole(AppRole.User)}>
+            {t('tabs.user')}
+          </AppTabsTrigger>
         </AppTabsList>
-        <AppTabsContent value="admin">
-          <UserRoleTable roleTab="admin" onEdit={handleEdit} onAudit={setAuditUserId} />
+        <AppTabsContent value={AppRole.Admin}>
+          <UserRoleTable roleTab={AppRole.Admin} onEdit={handleEdit} onAudit={setAuditUserId} />
         </AppTabsContent>
-        <AppTabsContent value="user">
-          <UserRoleTable roleTab="user" onEdit={handleEdit} onAudit={setAuditUserId} />
+        <AppTabsContent value={AppRole.User}>
+          <UserRoleTable roleTab={AppRole.User} onEdit={handleEdit} onAudit={setAuditUserId} />
         </AppTabsContent>
       </AppTabs>
 
