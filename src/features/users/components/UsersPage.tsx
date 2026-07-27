@@ -6,6 +6,8 @@ import type { ColumnDef } from '@tanstack/react-table';
 import {
   AppDataTable,
   AppBadge,
+  AppInput,
+  AppSelect,
   AppTabs,
   AppTabsList,
   AppTabsTrigger,
@@ -15,7 +17,13 @@ import {
   IconButton,
   DeleteButton,
 } from '@/shared/ui';
-import { EntityHeader, EntityToolbar, EntityStatusBadge, AuditTrailDialog } from '@/shared/entity';
+import {
+  EntityHeader,
+  EntityToolbar,
+  EntityStatusBadge,
+  AuditTrailDialog,
+  FilterPanel,
+} from '@/shared/entity';
 import { Pencil, ShieldAlert } from 'lucide-react';
 import type { SearchUsersItemResponse } from '@/services/user';
 import { UserStatus } from '@/services/user';
@@ -39,9 +47,23 @@ interface UserRoleTableProps {
 function UserRoleTable({ roleTab, onEdit, onAudit }: UserRoleTableProps) {
   const t = useTranslations('users');
   const [search, setSearch] = useState('');
+  const [phone, setPhone] = useState('');
+  const [phoneMode, setPhoneMode] = useState<'prefix' | 'suffix'>('prefix');
   const [page, setPage] = useState(1);
 
-  const { data, isLoading } = useUsersSearchQuery({ roleTab, search, page, pageSize: PAGE_SIZE });
+  const { data, isLoading } = useUsersSearchQuery({
+    roleTab,
+    search,
+    phone,
+    phoneMode,
+    page,
+    pageSize: PAGE_SIZE,
+  });
+
+  const phoneModeOptions = [
+    { value: 'prefix', label: t('filters.phoneModePrefix') },
+    { value: 'suffix', label: t('filters.phoneModeSuffix') },
+  ];
 
   const columns: ColumnDef<SearchUsersItemResponse>[] = [
     {
@@ -85,6 +107,41 @@ function UserRoleTable({ roleTab, onEdit, onAudit }: UserRoleTableProps) {
           setPage(1);
         }}
         searchPlaceholder={t('searchPlaceholder')}
+        filters={
+          <FilterPanel
+            active={Boolean(phone)}
+            onClear={() => {
+              setPhone('');
+              setPhoneMode('prefix');
+              setPage(1);
+            }}
+          >
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">{t('filters.phone')}</label>
+                <AppInput
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder={t('filters.phonePlaceholder')}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">{t('filters.phoneMode')}</label>
+                <AppSelect
+                  options={phoneModeOptions}
+                  value={phoneMode}
+                  onValueChange={(v) => {
+                    setPhoneMode(v as 'prefix' | 'suffix');
+                    setPage(1);
+                  }}
+                />
+              </div>
+            </div>
+          </FilterPanel>
+        }
       />
 
       <AppDataTable<SearchUsersItemResponse>

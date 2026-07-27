@@ -1,6 +1,12 @@
 # Task 2: Customer search by phone (prefix + suffix) has no UI at all
 
-**Status:** Open.
+**Status:** Fixed.
+
+## Resolution
+
+Added a phone filter to `UsersPage` (`src/features/users/components/UsersPage.tsx`): a text input plus a "Starts with / Ends with" mode select, in the same `FilterPanel` pattern the orders list already uses for its phone filter. `useUsersSearchQuery` (`src/features/users/api/users.queries.ts`) sends it as `filters: [{ field: 'phone', operator: 'sw' | 'ew', value }]` alongside the existing role filter. Applies to both the Admin and Normal-User tabs since they share `UserRoleTable`.
+
+Verified with `tsc --noEmit` and `eslint` (both clean). Could not exercise it end-to-end in a browser: the (admin) route group's `AuthGuard` redirects to `/login` on any session-check failure, and the SimpleShop backend wasn't running locally (would require standing up its full docker-compose stack — gateway + 7 services + Kafka/ES/Mongo/Redis — out of proportion for this change). The implementation mirrors the already-shipped `OrdersListPage` phone filter exactly (same `CriteriaFilter`/`FilterPanel`/`AppSelect` composition), which reduces the risk here.
 
 ## Source
 

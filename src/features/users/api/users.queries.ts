@@ -24,6 +24,9 @@ export interface UsersSearchParams {
   /** 'admin' matches Root + Admin (role != User); 'user' matches User only. */
   roleTab: 'admin' | 'user';
   search?: string;
+  phone?: string;
+  /** 'prefix' → `sw` (starts-with), 'suffix' → `ew` (ends-with). Both are indexed server-side. */
+  phoneMode?: 'prefix' | 'suffix';
   page?: number;
   pageSize?: number;
 }
@@ -40,6 +43,15 @@ export function useUsersSearchQuery(params: UsersSearchParams) {
             operator: params.roleTab === 'user' ? 'eq' : 'ne',
             value: AppRole.User,
           },
+          ...(params.phone?.trim()
+            ? [
+                {
+                  field: 'phone',
+                  operator: params.phoneMode === 'suffix' ? ('ew' as const) : ('sw' as const),
+                  value: params.phone.trim(),
+                },
+              ]
+            : []),
         ],
         page: params.page,
         pageSize: params.pageSize,

@@ -6,6 +6,13 @@
     "admin": "Admin",
     "user": "Normal User"
   },
+  "filters": {
+    "phone": "Phone number",
+    "phonePlaceholder": "e.g. 098 or 8888",
+    "phoneMode": "Match",
+    "phoneModePrefix": "Starts with",
+    "phoneModeSuffix": "Ends with"
+  },
   "table": {
     "name": "Name",
     "email": "Email",
