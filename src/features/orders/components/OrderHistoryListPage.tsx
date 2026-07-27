@@ -1,66 +1,121 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { AppEmpty, AppLoading, PrimaryButton } from '@/shared/ui';
-import { EntityHeader } from '@/shared/entity';
-import { OrderSummaryCard } from '@/shared/commerce';
-import { useLocalOrdersQuery } from '../api/orders.queries';
+import { useQueryClient } from '@tanstack/react-query';
+import {
+  AppEmpty,
+  AppLoading,
+  AppPagination,
+  AppSelect,
+  PrimaryButton,
+  RefreshButton,
+} from '@/shared/ui';
+import { EntityHeader, FilterPanel } from '@/shared/entity';
+import { OrderSummaryCard, ORDER_STATUS_LABEL_KEYS } from '@/shared/commerce';
+import { OrderStatus } from '@/services/order';
+import { useOrderHistoryQuery, orderKeys } from '../api/orders.queries';
 import { useOrderRealtimeUpdates } from '../hooks/useOrderRealtimeUpdates';
 
+const PAGE_SIZE = 12;
+
+/** Sentinel item value for "no status filter" — Radix Select can't represent a real selection with an empty string. */
+const ANY_STATUS = '__any__';
+
 /**
- * Customer-facing order history — browser-scoped local-orders data, unlike
- * the admin Orders list (OrdersListPage), which now uses the real
- * `SearchOrders` endpoint. That endpoint is Admin-only and there's no
- * customer-scoped "list my orders" endpoint (see
- * docs/modules/order-management.md), so this page has no real list to call
- * and stays on the local-orders/GetOrder approach; presented as a simple
- * card grid instead of an admin data table.
+ * Customer-facing order history — `POST /orders/history`, always scoped
+ * server-side to the caller's own identity (no `customerId` accepted from
+ * the request). Filter/sort whitelist is narrower than the admin
+ * `OrdersListPage` (only status/createdAt — every row is already the same
+ * customer), so no keyword/phone search here.
  */
 export function OrderHistoryListPage() {
   const t = useTranslations('orders.history');
+  const tStatus = useTranslations('commerce.orderStatus');
   const router = useRouter();
-  const { orders, isLoading, hasAny } = useLocalOrdersQuery();
+  const queryClient = useQueryClient();
   useOrderRealtimeUpdates();
 
-  const sorted = useMemo(
-    () =>
-      [...orders].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
-    [orders],
-  );
+  const [status, setStatus] = useState<OrderStatus | undefined>(undefined);
+  const [page, setPage] = useState(1);
 
-  if (!hasAny) {
-    return (
-      <div className="space-y-4">
-        <EntityHeader title={t('title')} />
-        <AppEmpty
-          title={t('emptyTitle')}
-          description={t('emptyDescription')}
-          action={
-            <PrimaryButton onClick={() => router.push('/shop')}>
-              {t('browseProducts')}
-            </PrimaryButton>
-          }
-        />
-      </div>
-    );
+  const { data, isLoading } = useOrderHistoryQuery({
+    status,
+    sortBy: 'createdAt',
+    sortDescending: true,
+    page,
+    pageSize: PAGE_SIZE,
+  });
+
+  const statusOptions = [
+    { value: ANY_STATUS, label: t('anyStatus') },
+    ...(Object.values(OrderStatus) as OrderStatus[]).map((value) => ({
+      value: String(value),
+      label: tStatus(ORDER_STATUS_LABEL_KEYS[value]),
+    })),
+  ];
+
+  function handleRefresh() {
+    queryClient.invalidateQueries({ queryKey: orderKeys.histories() });
+  }
+
+  function handleStatusChange(value: string) {
+    setStatus(value === ANY_STATUS ? undefined : (Number(value) as OrderStatus));
+    setPage(1);
   }
 
   return (
     <div className="space-y-4">
-      <EntityHeader title={t('title')} />
+      <EntityHeader
+        title={t('title')}
+        actions={
+          <>
+            <FilterPanel
+              active={status !== undefined}
+              onClear={() => handleStatusChange(ANY_STATUS)}
+            >
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">{t('filters.status')}</label>
+                <AppSelect
+                  options={statusOptions}
+                  value={status !== undefined ? String(status) : ANY_STATUS}
+                  onValueChange={handleStatusChange}
+                />
+              </div>
+            </FilterPanel>
+            <RefreshButton aria-label={t('refresh')} onClick={handleRefresh} />
+          </>
+        }
+      />
+
       {isLoading ? (
         <AppLoading />
+      ) : !data || data.items.length === 0 ? (
+        <AppEmpty
+          title={t('emptyTitle')}
+          description={t('emptyDescription')}
+          action={
+            status === undefined ? (
+              <PrimaryButton onClick={() => router.push('/shop')}>
+                {t('browseProducts')}
+              </PrimaryButton>
+            ) : undefined
+          }
+        />
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {sorted.map((order) => (
-            <Link key={order.id} href={`/orders/${order.id}`} className="block">
-              <OrderSummaryCard order={order} />
-            </Link>
-          ))}
-        </div>
+        <>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {data.items.map((order) => (
+              <Link key={order.id} href={`/orders/${order.id}`} className="block">
+                <OrderSummaryCard order={order} />
+              </Link>
+            ))}
+          </div>
+
+          <AppPagination page={page} pageCount={data.totalPages} onPageChange={setPage} />
+        </>
       )}
     </div>
   );

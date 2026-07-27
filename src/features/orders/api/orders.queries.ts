@@ -1,8 +1,9 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient, useQueries } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   getOrder,
+  getOrderHistory,
   cancelOrder,
   completeOrder,
   updateOrderOwnerInfo,
@@ -11,7 +12,6 @@ import {
   searchOrders,
   OrderStatus,
 } from '@/services/order';
-import { useLocalOrdersStore } from '@/shared/stores/local-orders.store';
 import { inventoryKeys } from '@/features/inventory';
 import type { CriteriaFilter } from '@/services/shared/criteria-request';
 import type { UpdateOrderOwnerInfoFormValues, EditOrderItemsFormValues } from '../orders.schema';
@@ -22,6 +22,8 @@ export const orderKeys = {
   detail: (id: string) => [...orderKeys.details(), id] as const,
   searches: () => [...orderKeys.all, 'search'] as const,
   search: (params: OrdersSearchParams) => [...orderKeys.searches(), params] as const,
+  histories: () => [...orderKeys.all, 'history'] as const,
+  history: (params: OrderHistoryParams) => [...orderKeys.histories(), params] as const,
 };
 
 export function useOrderQuery(orderId: string) {
@@ -99,28 +101,51 @@ export function useOrdersSearchQuery(params: OrdersSearchParams) {
   });
 }
 
-/**
- * "My Orders" has no backing list endpoint — `SearchOrders` is Admin-only,
- * and no customer-scoped list endpoint exists (see
- * docs/backend/order/README.md) — so it fetches the real GetOrder response
- * for each id tracked in local-orders.store — every field is real backend
- * data, just scoped to orders placed from this browser. See
- * docs/modules/client-mock.md.
- */
-export function useLocalOrdersQuery() {
-  const orderIds = useLocalOrdersStore((s) => s.orderIds);
-  const results = useQueries({
-    queries: orderIds.map((id) => ({
-      queryKey: orderKeys.detail(id),
-      queryFn: () => getOrder(id),
-    })),
-  });
+export interface OrderHistoryParams {
+  status?: OrderStatus;
+  createdFrom?: string;
+  createdTo?: string;
+  sortBy?: 'status' | 'createdAt';
+  sortDescending?: boolean;
+  page?: number;
+  pageSize?: number;
+}
 
-  return {
-    orders: results.map((r) => r.data).filter((order) => order !== undefined),
-    isLoading: results.some((r) => r.isLoading),
-    hasAny: orderIds.length > 0,
-  };
+/**
+ * Customer-facing counterpart to `useOrdersSearchQuery` — POST
+ * /orders/history, always scoped server-side to the caller's own identity.
+ * Filters are narrower than the admin search (only `status`/`createdAt`,
+ * matching `OrderHistoryCriteriaDefinition` on the backend — no
+ * customerName/phone, since every row is already the same customer).
+ */
+export function useOrderHistoryQuery(params: OrderHistoryParams) {
+  return useQuery({
+    queryKey: orderKeys.history(params),
+    queryFn: () => {
+      const filters: CriteriaFilter[] = [];
+      if (params.status !== undefined) {
+        filters.push({
+          field: 'status',
+          operator: 'eq',
+          value: ORDER_STATUS_FILTER_VALUE[params.status],
+        });
+      }
+      if (params.createdFrom) {
+        filters.push({ field: 'createdAt', operator: 'gte', value: params.createdFrom });
+      }
+      if (params.createdTo) {
+        filters.push({ field: 'createdAt', operator: 'lte', value: params.createdTo });
+      }
+      return getOrderHistory({
+        filters,
+        sorts: params.sortBy
+          ? [{ field: params.sortBy, direction: params.sortDescending ? 'desc' : 'asc' }]
+          : undefined,
+        page: params.page,
+        pageSize: params.pageSize,
+      });
+    },
+  });
 }
 
 /**
@@ -136,6 +161,7 @@ export function useCancelOrderMutation() {
     onSuccess: (_data, orderId) => {
       queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) });
       queryClient.invalidateQueries({ queryKey: orderKeys.searches() });
+      queryClient.invalidateQueries({ queryKey: orderKeys.histories() });
       queryClient.invalidateQueries({ queryKey: inventoryKeys.all });
     },
   });
@@ -149,6 +175,7 @@ export function useCompleteOrderMutation() {
     onSuccess: (_data, orderId) => {
       queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) });
       queryClient.invalidateQueries({ queryKey: orderKeys.searches() });
+      queryClient.invalidateQueries({ queryKey: orderKeys.histories() });
     },
   });
 }
@@ -185,6 +212,7 @@ export function useUpdateOrderMutation() {
     onSuccess: (_data, { orderId }) => {
       queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) });
       queryClient.invalidateQueries({ queryKey: orderKeys.searches() });
+      queryClient.invalidateQueries({ queryKey: orderKeys.histories() });
     },
   });
 }
@@ -201,6 +229,7 @@ export function useDeleteOrderMutation() {
     onSuccess: (_data, orderId) => {
       queryClient.removeQueries({ queryKey: orderKeys.detail(orderId) });
       queryClient.invalidateQueries({ queryKey: orderKeys.searches() });
+      queryClient.invalidateQueries({ queryKey: orderKeys.histories() });
       queryClient.invalidateQueries({ queryKey: inventoryKeys.all });
     },
   });

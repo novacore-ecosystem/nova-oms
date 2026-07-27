@@ -39,16 +39,23 @@ export function useHubEvent<T>(event: string, handler: (payload: T) => void, ena
 }
 
 // features/orders/hooks/useOrderRealtimeUpdates.ts — a concrete feature hook built on it
-export function useOrderRealtimeUpdates(onEvent?: (event: OrderStatusChangedEvent) => void) {
+export function useOrderRealtimeUpdates(onEvent?: (event: OrderStatusUpdatedEvent) => void) {
   const queryClient = useQueryClient();
   const handler = useCallback(
-    (event: OrderStatusChangedEvent) => {
-      queryClient.invalidateQueries({ queryKey: orderKeys.detail(event.orderId) }); // targeted — no whole-list refetch
+    (event: OrderStatusUpdatedEvent) => {
+      const status = OrderStatus[event.status];
+      // setQueryData: the event already carries the new field values, so patch
+      // in place for an instant status update — no round-trip needed.
+      queryClient.setQueryData(orderKeys.detail(event.orderId), (old) => old && { ...old, status, ... });
+      queryClient.setQueriesData({ queryKey: orderKeys.searches() }, (old) => old && { ...old, items: [...] });
+      // invalidateQueries: only a real refetch can move an order in/out of a
+      // filtered/sorted search page, so this still runs after the patch above.
+      queryClient.invalidateQueries({ queryKey: orderKeys.searches() });
       onEvent?.(event);
     },
     [queryClient, onEvent],
   );
-  useHubEvent('OrderStatusChanged', handler);
+  useHubEvent('OrderStatusUpdated', handler);
 }
 ```
 
@@ -62,6 +69,6 @@ This keeps TanStack Query as the single source of truth for this data (per [stat
 
 ## Event catalog
 
-Still not defined by any of the 7 backend services — confirmed again in Phase 6 (the Notification service, the only one that could plausibly expose push events, is REST-only with no hub endpoints documented; see [backend/notification/README.md](../backend/notification/README.md)). Do not invent event contracts. Phase 6 proved out the full subscribe → targeted-invalidate → cache-update pattern against a placeholder event (`'OrderStatusChanged'`, see [modules/order-management.md](../modules/order-management.md)) rather than waiting for Phase 10 to do this for the first time — mock/simulate events locally against this same pattern for any future realtime feature until the real contract exists; swapping in real event names/payloads later is a one-line change per feature hook, not a rearchitecture.
+The Order service publishes one confirmed hub event, `OrderStatusUpdated` — `{ orderId, customerId, status, reason, totalAmount, updatedAt }`, `status` as the C# enum's string name — wired into `useOrderRealtimeUpdates` (see [modules/order-management.md](../modules/order-management.md)). No other service has published an event catalog yet (the Notification service, the only other one that could plausibly expose push events, is REST-only with no hub endpoints documented; see [backend/notification/README.md](../backend/notification/README.md)). Do not invent event contracts for those. Phase 6 proved out the full subscribe → targeted-invalidate → cache-update pattern against a placeholder event before the real one existed; mock/simulate events locally against this same pattern for any future realtime feature until its real contract exists — swapping in the real event name/payload later is a one-line change per feature hook, not a rearchitecture, exactly as happened here.
 
 **Phase 7 (Notification Center)** reused this exact infrastructure unchanged — `useHubEvent` and the connect/disconnect lifecycle wired in Phase 6 needed no modification. `features/notifications/hooks/useNotificationRealtimeUpdates.ts` subscribes to another placeholder event, `'NotificationCreated'`, and on receipt calls `queryClient.setQueryData` to prepend the new item directly into the cached first page of the notification feed (rather than `invalidateQueries`, since the shape is known and a targeted cache write avoids a refetch entirely) plus increments the unread counter in `shared/stores/notifications.store.ts`. This is the second confirmation that the subscribe → targeted-cache-update pattern generalizes cleanly across features without touching the shared abstraction.

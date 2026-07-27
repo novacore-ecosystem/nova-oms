@@ -37,7 +37,7 @@ import {
 } from '../api/orders.queries';
 import {
   useOrderRealtimeUpdates,
-  type OrderStatusChangedEvent,
+  type OrderStatusUpdatedEvent,
 } from '../hooks/useOrderRealtimeUpdates';
 import { EditOrderOwnerInfoForm } from './EditOrderOwnerInfoForm';
 import { EditOrderItemsForm } from './EditOrderItemsForm';
@@ -60,15 +60,14 @@ export function OrderDetailPage({ orderId }: { orderId: string }) {
   const [liveEvents, setLiveEvents] = useState<OrderTimelineEvent[]>([]);
 
   const handleRealtimeEvent = useCallback(
-    (event: OrderStatusChangedEvent) => {
+    (event: OrderStatusUpdatedEvent) => {
       if (event.orderId !== orderId) return;
       setLiveEvents((prev) => [
         ...prev,
         {
-          status: event.status,
-          timestamp: event.timestamp,
-          operator: event.operator,
-          message: event.message,
+          status: OrderStatus[event.status],
+          timestamp: event.updatedAt,
+          message: event.reason ?? undefined,
         },
       ]);
     },

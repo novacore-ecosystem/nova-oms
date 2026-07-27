@@ -7,7 +7,7 @@ import { ProductPrice } from './ProductPrice';
 import type { GetOrderResponse } from '@/services/order';
 
 export interface OrderSummaryCardProps {
-  order: GetOrderResponse;
+  order: Pick<GetOrderResponse, 'id' | 'status' | 'totalAmount' | 'createdAt'>;
 }
 
 /** Order-level at-a-glance card — id, status, total, created date. */

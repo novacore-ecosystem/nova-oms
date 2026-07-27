@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createOrder, type CreateOrderRequest } from '@/services/order';
 import { isApiError } from '@/shared/lib/api/types';
-import { useLocalOrdersStore } from '@/shared/stores/local-orders.store';
+import { orderKeys } from '@/features/orders';
 import { cartKeys } from '@/features/cart';
 import { inventoryKeys } from '@/features/inventory';
 
@@ -25,8 +25,8 @@ export function useCreateOrderMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (request: CreateOrderRequest) => createOrder(request),
-    onSuccess: (data) => {
-      useLocalOrdersStore.getState().addOrderId(data.orderId);
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: orderKeys.histories() });
       queryClient.invalidateQueries({ queryKey: cartKeys.all });
       queryClient.invalidateQueries({ queryKey: inventoryKeys.all });
     },

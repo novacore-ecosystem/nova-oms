@@ -4,6 +4,7 @@ export * from './update-order-owner-info';
 export * from './update-order';
 export * from './delete-order';
 export * from './get-order';
+export * from './get-order-history';
 export * from './search-orders';
 export * from './cancel-order';
 export * from './complete-order';

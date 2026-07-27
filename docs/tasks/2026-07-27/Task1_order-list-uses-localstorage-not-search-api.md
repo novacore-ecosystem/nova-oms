@@ -42,3 +42,11 @@ This is a critical functional gap for admin order management: the feature _looks
 - Stale "no list endpoint" comments removed (see Task 12 in this folder).
 
 **Cross-ref:** SimpleShop `docs/tasks/2026-07-27/` (Order-related backend tasks).
+
+## Update — customer-scoped list endpoint added, `OrderHistoryListPage` fully migrated
+
+The correction in this task's "Resolution" section above predicted this exact gap would need a real backend endpoint to close. The backend added one: `POST /orders/history` (`GetOrderHistoryEndpoint`/`GetOrderHistoryQuery`/`GetOrderHistoryHandler`, `RequireAuthenticated` not `RequireAdmin`) — always scoped server-side to the caller's own identity, no `customerId` ever accepted from the request. Filters/sorts are narrower than `SearchOrders` (`status`/`createdAt` only — no customerName/phone, since every row is already the same customer, per `OrderHistoryCriteriaDefinition`).
+
+`OrderHistoryListPage.tsx` now uses `useOrderHistoryQuery` (new `src/services/order/get-order-history.ts` client), with a status filter and real server-side pagination (`AppPagination`), matching the pattern `OrdersListPage`/`OrderApproveListPage` already used. `shared/stores/local-orders.store.ts` and `useLocalOrdersQuery` are deleted — there is no client-only order-tracking store left anywhere in the app. `useCreateOrderMutation` (`features/checkout/api/checkout.queries.ts`) invalidates `orderKeys.histories()` on success instead of writing to that store. `useOrderRealtimeUpdates` and the cancel/complete/update/delete order mutations all now also sync `orderKeys.histories()` (patch + invalidate), the same treatment `orderKeys.searches()` already got.
+
+See [modules/order-management.md](../../modules/order-management.md) (updated) for the current state.

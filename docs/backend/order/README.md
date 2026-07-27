@@ -38,10 +38,16 @@ Not explicitly documented per-endpoint in this contract; assume standard authent
 | Get order            | `GET /orders/{orderId}`            | `getOrder(orderId)`                            |
 | Cancel order         | `POST /orders/{orderId}/cancel`    | `cancelOrder(orderId)`                         |
 | Complete order       | `POST /orders/{orderId}/complete`  | `completeOrder(orderId)`                       |
+| Search orders        | `POST /orders/search`              | `searchOrders(request)`                        |
+| Order history        | `POST /orders/history`             | `getOrderHistory(request)`                     |
 
 `CompleteOrder` is admin-only (`RequireAdmin`) — moves a `Confirmed` order to `Completed`. Confirmed by backend source (`Order.API/Endpoints/CompleteOrder.cs`, `Order.Domain/Entities/Order.cs`'s `Complete()`), not Swagger prose — added alongside the frontend's Admin "Approve Orders" view since no endpoint previously existed for it.
 
 `POST /orders/admin` is also admin-only (same `RequireAdmin` policy) — creates an order on behalf of a specified customer, since there's no cart to source one from. No cart-diff check applies to this path. It has no frontend UI yet — see [modules/client-mock.md](../../modules/client-mock.md) and [backlog.md](../../backlog.md).
+
+`POST /orders/search` is admin-only (`RequireAdmin`) — system-wide order search/list, any customer; filters/sorts allow `customerName` (keyword only)/`phone`/`status`/`createdAt` for filters, `customerName`/`status`/`createdAt` for sorts (not `totalAmount`). `status` filter values are the C# enum's string name (e.g. `"Confirmed"`), parsed via `Enum.Parse` — not the numeric value used everywhere else in this app.
+
+`POST /orders/history` requires only an authenticated session (not `RequireAdmin`) — the customer-facing counterpart to `POST /orders/search`: always scoped server-side to the caller's own identity (`ICurrentUserService.GetUserId()`), no `customerId` ever accepted from the request. Filters/sorts are narrower — only `status`/`createdAt` — since every row is already the same customer (`OrderHistoryCriteriaDefinition`, deliberately excludes `customerName`/`phone`).
 
 ## Cart
 
@@ -70,13 +76,18 @@ GetOrderResponse { id, customerId, customerName, customerPhone, status, totalAmo
 GetOrderItemResponse { productId, productName, unitPrice, quantity, lineTotal, discount? }
 CancelOrderResponse { orderId, status }
 CompleteOrderResponse { orderId, status }
+
+// Search / History — both wrapped in the standard BackendPaginatedResult<T>
+// (items, pageNumber, pageSize, totalCount, hasNextPage, hasPreviousPage, totalPages)
+SearchOrdersItemResponse { id, customerId, customerName, customerPhone, status, totalAmount, createdAt, updatedAt }
+OrderHistoryItemResponse { id, status, totalAmount, createdAt, updatedAt } // no customerId/customerName/customerPhone — every row is the caller
 ```
 
 See `src/services/order/` for the TypeScript type definitions.
 
 ## Pagination style
 
-N/A — no list endpoint in this contract (order history/listing isn't exposed yet — see [coverage-report.md](../coverage-report.md) "Missing endpoints").
+Page-based (`page`/`pageSize`, response wrapped in `BackendPaginatedResult`), same convention as every other paginated list in this codebase — see `POST /orders/search` and `POST /orders/history` above.
 
 ## Error responses
 
@@ -93,7 +104,7 @@ Item validation now checks stock availability _before_ the catalog lookup (previ
 
 ## Known limitations / TODOs
 
-- [ ] **No list/search endpoint for orders.** "Order History" (a named module in [modules/overview.md](../../modules/overview.md)) has no backing `GET /orders` list endpoint in this contract — only get-by-id. Phase 8 will need to either wait for that endpoint or clarify with the backend how an order list is meant to be sourced.
+- [x] **List/search endpoints for orders** — resolved. `POST /orders/search` (admin, system-wide) and `POST /orders/history` (any authenticated caller, self-scoped) both exist; see "Endpoints" above. `shared/stores/local-orders.store.ts`, the frontend's browser-local workaround for the gap this used to describe, has been deleted.
 - [x] `OrderStatus` (1–4) mapping is now confirmed from backend source (`Order.Domain/Enums/OrderStatus.cs`): `Pending=1, Confirmed=2, Cancelled=3, Completed=4`. Rendered by `types/order-status.ts`/`OrderStatusBadge`.
 - [x] Cart previously didn't exist on any backend service — now a real Redis-backed contract (see "Cart" above). `CreateOrderItemRequestDto` previously had no variation-level field — it now carries `variationId`.
 - [ ] `shippingAddress` is now a required field on `CreateOrderRequest`/`AdminCreateOrderRequest` (free text, max 500 chars, no structured street/city/zip breakdown — same snapshot convention as `customerName`/`customerPhone`), added 2026-07-22 alongside checkout's multi-step redesign (Task 6). The backend migration (`AddOrderShippingAddress`) was not yet applied to a live DB as of that date — confirm with backend before relying on a running environment.

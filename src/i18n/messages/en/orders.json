@@ -95,8 +95,13 @@
   },
   "history": {
     "title": "Order History",
+    "refresh": "Refresh",
+    "anyStatus": "Any status",
     "emptyTitle": "No orders yet",
-    "emptyDescription": "Orders placed from this browser will appear here — the Order service has no list endpoint, so orders placed elsewhere won't show up.",
-    "browseProducts": "Browse products"
+    "emptyDescription": "Orders you've placed will appear here.",
+    "browseProducts": "Browse products",
+    "filters": {
+      "status": "Status"
+    }
   }
 }
