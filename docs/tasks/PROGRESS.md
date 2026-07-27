@@ -4,11 +4,11 @@ One line per still-open task, most recent date first. Per-task detail lives in e
 
 ## 2026-07-27
 
-Source: full-system business-requirements audit (Product, Customer, Order+concurrency, Audit Log, Inventory) — read-only, no fixes applied yet. 12 tasks opened; 2 fixed, 5 blocked on the paired SimpleShop backend task, rest still open. See [2026-07-27/PROGRESS.md](./2026-07-27/PROGRESS.md) for detail.
+Source: full-system business-requirements audit (Product, Customer, Order+concurrency, Audit Log, Inventory) — read-only, no fixes applied yet. 12 tasks opened; 3 fixed, 5 blocked on the paired SimpleShop backend task, rest still open. See [2026-07-27/PROGRESS.md](./2026-07-27/PROGRESS.md) for detail.
 
 - [x] Task 1 — Order admin list/approve pages built from `localStorage`, not the real `SearchOrders` endpoint (`2026-07-27/Task1_order-list-uses-localstorage-not-search-api.md`) — fixed: `OrdersListPage`/`OrderApproveListPage` now use `searchOrders`/`useOrdersSearchQuery` with server-side pagination and filters; `OrderHistoryListPage` intentionally kept on local-orders (customer route, `SearchOrders` is Admin-only).
 - [x] Task 2 — Customer search by phone (prefix + suffix) has no UI at all (`2026-07-27/Task2_customer-phone-search-ui-missing.md`) — fixed: `UsersPage` gets a phone filter (input + starts-with/ends-with mode select) wired through `useUsersSearchQuery` to `filters: [{ field: 'phone', operator: 'sw'|'ew' }]`.
-- [ ] Task 3 — Order edit UI missing item-update and delete (`2026-07-27/Task3_order-edit-missing-item-update-and-delete.md`).
+- [x] Task 3 — Order edit UI missing item-update and delete (`2026-07-27/Task3_order-edit-missing-item-update-and-delete.md`) — fixed: new `update-order`/`delete-order` clients; `OrderDetailPage` gets admin-only Delete (Pending/Cancelled) and Pending-only "Edit items" (new `EditOrderItemsForm`). Surfaced a backend-contract gap: `GetOrderResponse.items` has no `variationId`, so existing lines are re-resolved via `getProduct` and default to the product's `isDefault` variation.
 - [b] Task 4 — No conflict-resolution UI for concurrent order edits; blocked on SimpleShop Task 2 (`2026-07-27/Task4_order-concurrency-conflict-ui-missing.md`).
 - [b] Task 5 — Customer delete button permanently disabled; blocked on SimpleShop Task 1 (`2026-07-27/Task5_customer-delete-button-disabled.md`).
 - [ ] Task 6 — Order Detail line items omit the Discount column (`2026-07-27/Task6_order-detail-discount-column-missing.md`).

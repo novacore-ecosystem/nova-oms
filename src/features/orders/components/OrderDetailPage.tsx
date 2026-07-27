@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import {
   AppLoading,
@@ -26,20 +27,36 @@ import {
   type OrderTimelineEvent,
 } from '@/shared/commerce';
 import { OrderStatus } from '@/services/order';
-import { useOrderQuery, useCancelOrderMutation } from '../api/orders.queries';
+import { AppRole } from '@/services/user';
+import { useSessionStore } from '@/shared/stores/session.store';
+import { hasRequiredRole } from '@/shared/config/nav';
+import {
+  useOrderQuery,
+  useCancelOrderMutation,
+  useDeleteOrderMutation,
+} from '../api/orders.queries';
 import {
   useOrderRealtimeUpdates,
   type OrderStatusChangedEvent,
 } from '../hooks/useOrderRealtimeUpdates';
 import { EditOrderOwnerInfoForm } from './EditOrderOwnerInfoForm';
+import { EditOrderItemsForm } from './EditOrderItemsForm';
+
+/** Only Pending or Cancelled orders may be hard-deleted — see DeleteOrder.cs. */
+const DELETABLE_STATUSES = new Set<OrderStatus>([OrderStatus.Pending, OrderStatus.Cancelled]);
 
 export function OrderDetailPage({ orderId }: { orderId: string }) {
   const t = useTranslations('orders.detail');
   const tNav = useTranslations('nav');
+  const router = useRouter();
   const { data: order, isLoading } = useOrderQuery(orderId);
   const cancelMutation = useCancelOrderMutation();
+  const deleteMutation = useDeleteOrderMutation();
+  const isAdmin = hasRequiredRole(useSessionStore((s) => s.user?.roles) ?? [], [AppRole.Admin]);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [editOwnerInfoOpen, setEditOwnerInfoOpen] = useState(false);
+  const [editItemsOpen, setEditItemsOpen] = useState(false);
   const [liveEvents, setLiveEvents] = useState<OrderTimelineEvent[]>([]);
 
   const handleRealtimeEvent = useCallback(
@@ -79,6 +96,18 @@ export function OrderDetailPage({ orderId }: { orderId: string }) {
     }
   }
 
+  async function handleDelete() {
+    try {
+      await deleteMutation.mutateAsync(orderId);
+      toast.success(t('deleteSuccess'));
+      router.push('/orders');
+    } catch {
+      // 400 (order is Confirmed/Completed) or 404 — shown as a normal error.
+      toast.error(t('deleteError'));
+      setDeleteConfirmOpen(false);
+    }
+  }
+
   return (
     <div className="space-y-4">
       <EntityDetailHeader
@@ -91,6 +120,11 @@ export function OrderDetailPage({ orderId }: { orderId: string }) {
         actions={
           <>
             <OrderActions onCancel={() => setConfirmOpen(true)} />
+            {isAdmin && DELETABLE_STATUSES.has(order.status) ? (
+              <DeleteButton onClick={() => setDeleteConfirmOpen(true)}>
+                {t('deleteTrigger')}
+              </DeleteButton>
+            ) : null}
             <AuditTrailButton service="Order" entityId={order.id} />
           </>
         }
@@ -106,8 +140,13 @@ export function OrderDetailPage({ orderId }: { orderId: string }) {
           <AppTabsTrigger value="metadata">{t('tabs.metadata')}</AppTabsTrigger>
         </AppTabsList>
 
-        <AppTabsContent value="products">
+        <AppTabsContent value="products" className="space-y-3">
           <OrderItems items={order.items ?? []} />
+          {order.status === OrderStatus.Pending ? (
+            <SecondaryButton onClick={() => setEditItemsOpen(true)}>
+              {t('editItems.trigger')}
+            </SecondaryButton>
+          ) : null}
         </AppTabsContent>
 
         <AppTabsContent value="customer" className="space-y-3">
@@ -163,6 +202,31 @@ export function OrderDetailPage({ orderId }: { orderId: string }) {
           onDone={() => setEditOwnerInfoOpen(false)}
         />
       </AppModal>
+
+      <AppModal open={editItemsOpen} onOpenChange={setEditItemsOpen} title={t('editItems.title')}>
+        <EditOrderItemsForm
+          orderId={order.id}
+          items={order.items ?? []}
+          onDone={() => setEditItemsOpen(false)}
+        />
+      </AppModal>
+
+      <AppModal
+        open={deleteConfirmOpen}
+        onOpenChange={setDeleteConfirmOpen}
+        title={t('deleteConfirmTitle')}
+        description={t('deleteConfirmDescription')}
+        footer={
+          <>
+            <CancelButton onClick={() => setDeleteConfirmOpen(false)}>
+              {t('deleteConfirmDismiss')}
+            </CancelButton>
+            <DeleteButton onClick={handleDelete} loading={deleteMutation.isPending}>
+              {t('deleteConfirmConfirm')}
+            </DeleteButton>
+          </>
+        }
+      />
     </div>
   );
 }

@@ -31,6 +31,13 @@
     "cancelConfirmDescription": "This asks the backend to cancel the order. It will be rejected if the order is already cancelled or completed.",
     "cancelConfirmDismiss": "Keep order",
     "cancelConfirmConfirm": "Cancel order",
+    "deleteTrigger": "Delete order",
+    "deleteSuccess": "Order deleted.",
+    "deleteError": "Couldn't delete the order — it may no longer be Pending or Cancelled.",
+    "deleteConfirmTitle": "Delete this order?",
+    "deleteConfirmDescription": "This permanently deletes the order. Only Pending or Cancelled orders can be deleted, and this can't be undone.",
+    "deleteConfirmDismiss": "Keep order",
+    "deleteConfirmConfirm": "Delete order",
     "tabs": {
       "products": "Products",
       "customer": "Customer",
@@ -44,6 +51,19 @@
       "shippingAddress": "Shipping address",
       "success": "Shipping info updated.",
       "error": "Couldn't update shipping info — the order may no longer be editable."
+    },
+    "editItems": {
+      "trigger": "Edit items",
+      "title": "Edit order items",
+      "variation": "Variation",
+      "selectVariation": "Select a variation",
+      "quantity": "Quantity",
+      "discount": "Discount",
+      "addItem": "Add a product",
+      "searchPlaceholder": "Search products by name or code...",
+      "addButton": "Add",
+      "success": "Order items updated.",
+      "error": "Couldn't update the order — it may no longer be Pending, or an item may be unavailable/out of stock."
     }
   },
   "approve": {

@@ -1,6 +1,14 @@
 # Task 3: Order edit UI only supports owner info — no item edit, no delete
 
-**Status:** Open.
+**Status:** Fixed.
+
+## Resolution
+
+- `src/services/order/update-order.ts` (`PUT /orders/{orderId}`) and `delete-order.ts` (`DELETE /orders/{orderId}`) client wrappers, plus `useUpdateOrderMutation`/`useDeleteOrderMutation` in `orders.queries.ts`.
+- `OrderDetailPage` gains a Delete action in the header (admin-only via `hasRequiredRole`/`useSessionStore`, shown only for Pending/Cancelled orders, with a confirm modal) and an "Edit items" action in the Products tab (Pending-only), opening `EditOrderItemsForm`.
+- `EditOrderItemsForm` (new) edits/removes existing lines and adds new ones via a product search picker (mirrors `StockPage`'s search-then-select pattern), backed by `useFieldArray`. **Caveat surfaced during implementation:** `PUT /orders/{orderId}` requires a `variationId` per item, but `GetOrderResponse.items` never carries one (`GetOrderItemResponse` only has `productId`) — so existing lines can't be pre-filled with the variation the customer actually ordered. The form re-resolves each line's variation via `getProduct(productId)`, defaulting to that product's `isDefault` variation, and exposes it as an editable dropdown so the admin can correct it before saving. This is a real gap in the backend contract, not a frontend shortcut — worth a backend task if precise variation-preserving edits matter.
+
+Verified with `tsc --noEmit`, `eslint`, and a full `next build` (all clean). Not exercised end-to-end in a browser for the same reason as Task 2: `AuthGuard` needs a live backend session and the SimpleShop backend wasn't running locally.
 
 ## Source
 

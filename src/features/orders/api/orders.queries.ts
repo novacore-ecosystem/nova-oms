@@ -6,12 +6,14 @@ import {
   cancelOrder,
   completeOrder,
   updateOrderOwnerInfo,
+  updateOrder,
+  deleteOrder,
   searchOrders,
   OrderStatus,
 } from '@/services/order';
 import { useLocalOrdersStore } from '@/shared/stores/local-orders.store';
 import type { CriteriaFilter } from '@/services/shared/criteria-request';
-import type { UpdateOrderOwnerInfoFormValues } from '../orders.schema';
+import type { UpdateOrderOwnerInfoFormValues, EditOrderItemsFormValues } from '../orders.schema';
 
 export const orderKeys = {
   all: ['orders'] as const,
@@ -150,5 +152,37 @@ export function useUpdateOrderOwnerInfoMutation() {
     }) => updateOrderOwnerInfo(orderId, values),
     onSuccess: (_data, { orderId }) =>
       queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) }),
+  });
+}
+
+/** PUT /orders/{orderId} — only valid while the order is Pending. */
+export function useUpdateOrderMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ orderId, values }: { orderId: string; values: EditOrderItemsFormValues }) =>
+      updateOrder(orderId, {
+        items: values.items.map((item) => ({
+          productId: item.productId,
+          variationId: item.variationId,
+          quantity: Number(item.quantity),
+          discount: item.discount ? Number(item.discount) : undefined,
+        })),
+      }),
+    onSuccess: (_data, { orderId }) => {
+      queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) });
+      queryClient.invalidateQueries({ queryKey: orderKeys.searches() });
+    },
+  });
+}
+
+/** Admin-only — DELETE /orders/{orderId}, only valid while Pending or Cancelled. */
+export function useDeleteOrderMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (orderId: string) => deleteOrder(orderId),
+    onSuccess: (_data, orderId) => {
+      queryClient.removeQueries({ queryKey: orderKeys.detail(orderId) });
+      queryClient.invalidateQueries({ queryKey: orderKeys.searches() });
+    },
   });
 }
