@@ -56,6 +56,13 @@ async function fetchEntityAuditEntries(
   return { entries, truncated: true };
 }
 
+type BuildAuditTrailKeyProps = { service: string; entityId: string };
+export const buildAuditTrailQueryKey = ({ service, entityId }: BuildAuditTrailKeyProps) => [
+  'audit',
+  service,
+  entityId,
+];
+
 /**
  * Generic audit-trail viewer — reused by every entity type (Users, Products,
  * Categories, Tags, ...). Lists summary entries for the entity (ListAuditLogs
@@ -68,9 +75,10 @@ async function fetchEntityAuditEntries(
 export function AuditTrailDialog({ service, entityId, open, onOpenChange }: AuditTrailDialogProps) {
   const t = useTranslations('entity.auditTrail');
   const { data, isLoading } = useQuery({
-    queryKey: ['audit', service, entityId],
+    queryKey: buildAuditTrailQueryKey({ service, entityId }),
     queryFn: () => fetchEntityAuditEntries(service, entityId),
     enabled: open,
+    staleTime: 30 * 1000,
   });
   const [detailId, setDetailId] = useState<string | null>(null);
 

@@ -3,9 +3,9 @@
 import { AppRole } from '@/services/user';
 import { AppModal } from '@/shared/ui';
 import { useTranslations } from 'next-intl';
-import type { UpdateUserFormValues } from '../users.schema';
-import { CreateUserForm } from './CreateUserForm';
-import { EditUserForm } from './EditUserForm';
+import type { UpdateUserFormValues } from '../../../../users.schema';
+import { CreateUserForm } from '../CreateUserForm/CreateUserForm';
+import { EditUserForm } from '../EditUserForm/EditUserForm';
 
 export type UserFormDialogState =
   | { mode: 'create'; role: AppRole }

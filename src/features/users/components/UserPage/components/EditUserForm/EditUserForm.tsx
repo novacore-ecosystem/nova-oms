@@ -1,10 +1,10 @@
 'use client';
 
+import { Form, FormField } from '@/shared/forms';
+import { CancelButton, SubmitButton } from '@/shared/ui';
 import { useTranslations } from 'next-intl';
-import { useAppForm, Form, FormField } from '@/shared/forms';
-import { SubmitButton, CancelButton, toast } from '@/shared/ui';
-import { updateUserSchema, type UpdateUserFormValues } from '../users.schema';
-import { useUpdateUserMutation } from '../api/users.queries';
+import { type UpdateUserFormValues } from '../../../../users.schema';
+import { useEditUserForm } from './useEditUserForm';
 
 export interface EditUserFormProps {
   userId: string;
@@ -12,25 +12,10 @@ export interface EditUserFormProps {
   onDone: () => void;
 }
 
-export function EditUserForm({ userId, defaultValues, onDone }: EditUserFormProps) {
+export function EditUserForm(props: EditUserFormProps) {
   const t = useTranslations('users');
   const tCommon = useTranslations('common.actions');
-  const updateMutation = useUpdateUserMutation();
-
-  const form = useAppForm<UpdateUserFormValues>({
-    schema: updateUserSchema,
-    defaultValues,
-  });
-
-  async function handleSubmit(values: UpdateUserFormValues) {
-    try {
-      await updateMutation.mutateAsync({ userId, values });
-      toast.success(t('toast.updateSuccess'));
-      onDone();
-    } catch {
-      toast.error(t('toast.updateError'));
-    }
-  }
+  const { form, handleSubmit, onDone } = useEditUserForm(props);
 
   return (
     <Form form={form} onSubmit={handleSubmit} className="space-y-4">

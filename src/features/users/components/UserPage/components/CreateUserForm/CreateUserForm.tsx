@@ -1,45 +1,21 @@
 'use client';
 
 import { AppRole } from '@/services/user';
-import { Form, FormField, useAppForm } from '@/shared/forms';
-import { CancelButton, SubmitButton, toast } from '@/shared/ui';
+import { Form, FormField } from '@/shared/forms';
+import { CancelButton, SubmitButton } from '@/shared/ui';
 import { useTranslations } from 'next-intl';
-import { useCreateUserMutation } from '../api/users.queries';
-import { createUserSchema, type CreateUserFormValues } from '../users.schema';
+import { type CreateUserFormValues } from '../../../../users.schema';
+import { useCreateUserForm } from './useCreateUserForm';
 
 export interface CreateUserFormProps {
   tabRole: AppRole;
   onDone: () => void;
 }
 
-export function CreateUserForm({ tabRole, onDone }: CreateUserFormProps) {
+export function CreateUserForm(props: CreateUserFormProps) {
   const t = useTranslations('users');
   const tCommon = useTranslations('common.actions');
-  const createMutation = useCreateUserMutation();
-
-  const form = useAppForm<CreateUserFormValues>({
-    schema: createUserSchema,
-    defaultValues: {
-      email: '',
-      userName: '',
-      phoneNumber: '',
-      firstName: '',
-      middleName: '',
-      lastName: '',
-      tempPassword: '',
-      roles: [tabRole],
-    },
-  });
-
-  async function handleSubmit(values: CreateUserFormValues) {
-    try {
-      await createMutation.mutateAsync(values);
-      toast.success(t('toast.createSuccess'));
-      onDone();
-    } catch {
-      toast.error(t('toast.createError'));
-    }
-  }
+  const { form, handleSubmit, onDone } = useCreateUserForm(props);
 
   return (
     <Form form={form} onSubmit={handleSubmit} className="space-y-4">
