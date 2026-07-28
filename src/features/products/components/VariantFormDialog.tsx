@@ -25,7 +25,6 @@ export function VariantFormDialog({ state, onOpenChange }: VariantFormDialogProp
   const addMutation = useAddVariationMutation();
   const updateMutation = useUpdateVariationMutation();
 
-  debugger;
   const isEdit = state?.mode === 'edit';
   const defaultValues: VariationFormValues = {
     sku: '',
