@@ -24,21 +24,31 @@ User profile management — separate from Auth (which owns credentials/session);
 
 Not explicitly stated per-endpoint beyond general platform auth; `CreateUser` requires `X-Correlation-Id` (sent globally, see [services/api-layer.md](../../services/api-layer.md)). Role-granting rules are documented in prose: "Root may grant Admin or User; Admin may only grant User" — enforced server-side.
 
+## Locale
+
+Since 2026-07-28, every response's `displayName` field (see DTOs below) is formatted server-side per the caller's locale, read from the standard `Accept-Language` header — **this repo's shared Axios client (`src/shared/lib/api/client.ts`) already sends this header on every request** (sourced from `useLocaleStore`), so no frontend change was needed for the wire mechanism to work. It resolves to `"en"` in practice today, since no locale switcher UI exists yet (`SUPPORTED_LOCALES` has one entry) — see `docs/tasks/2026-07-28/Task5_locale-switcher-ui-followup.md` for that separate, optional follow-up.
+
 ## Endpoints
 
-| Operation               | Method & Path                  | Client function                                 |
-| ----------------------- | ------------------------------ | ----------------------------------------------- |
-| Create user             | `POST /profiles`               | `createUser(request)`                           |
-| Get user                | `GET /profiles/{userId}`       | `getUser(userId)`                               |
-| Get current user detail | `GET /profiles/current/detail` | `getUserDetail()`                               |
-| Update user             | `PUT /profiles/{userId}`       | `updateUser(userId, request)` — `Promise<void>` |
-| Search users            | `POST /users/search`           | `searchUsers(request)`                          |
+| Operation               | Method & Path                  | Client function                                             |
+| ----------------------- | ------------------------------ | ----------------------------------------------------------- |
+| Create user             | `POST /profiles`               | `createUser(request)`                                       |
+| Get user                | `GET /profiles/{userId}`       | `getUser(userId)`                                           |
+| Get current user detail | `GET /profiles/current/detail` | `getUserDetail()`                                           |
+| Update user             | `PUT /profiles/{userId}`       | `updateUser(userId, request)` — `Promise<void>`             |
+| Search users            | `POST /users/search`           | `searchUsers(request)`                                      |
+| Rebuild search index    | `POST /users/search/rebuild`   | (admin/internal tooling only — no frontend client expected) |
 
-`POST /users/search` — admin/root only, paginated/filterable/sortable (keyword + `filters`/`sorts`/`page`/`pageSize`, same request shape as Product search). Confirmed from backend source (`User.API/Endpoints/SearchUsers.cs`, `User.Application/Features/Users/Search/UserCriteriaDefinition.cs`). Searchable/sortable fields: `userName`/`email` (sortable, keyword), `firstName`/`lastName` (keyword), `status` (sortable), `phone` (prefix/suffix), `createdAt` (sortable), `role` (`eq`/`ne` only, array-contains match, not sortable). Response item now includes `roles: string[] | null` (denormalized write-once snapshot taken at profile-creation time — not updated by later role changes, since no role-change endpoint exists yet).
+`POST /users/search` — admin/root only, paginated/filterable/sortable, **Elasticsearch-backed since 2026-07-28** (previously Postgres). Confirmed from backend source (`User.API/Endpoints/SearchUsers.cs`, `docs/reference/search.md#user-search`). Request/response shape (`CriteriaRequest`/`CriteriaFilter`/`CriteriaSort`) is unchanged, so the existing `searchUsers()` client and `useUsersSearchQuery` need no code change unless the team wants to expose new capability. What changed server-side:
+
+- `keyword` now matches full name (first/middle/last combined), case-insensitive, **accent-insensitive**, and **word-order-insensitive** (e.g. "Van A" and "Nguyen Van A" both match) — a strict improvement over the old per-field search.
+- **`firstName`/`lastName` are no longer individually filterable** — use `keyword` instead (it now also covers `middleName`, which individual filters never did).
+- Still supported: `status` (`eq`/`ne`/`in`/`nin`), `phone` (`sw`/`ew` prefix/suffix), `role` (`eq`/`ne`, array-contains). `userName`/`email`/`createdAt`/`updatedAt` are sortable but no longer individually filterable (use `keyword` for name/email/username matching instead).
+- Response item still includes `roles: string[] | null` (unchanged — denormalized write-once snapshot).
 
 ## Request/response DTOs
 
-`CreateUserRequest`, `UpdateUserRequest`; `CreateUserResponse`, `GetUserResponse`, `GetUserDetailResponse`, `SearchUsersItemResponse` (all include `roles: string[] | null`, cached from Auth / denormalized at creation). See `src/services/user/`.
+`CreateUserRequest`, `UpdateUserRequest` gained an optional `middleName: string` field (2026-07-28) — same optionality/validation style as `firstName`/`lastName` but not required. `CreateUserResponse`, `GetUserResponse`, `GetUserDetailResponse`, `SearchUsersItemResponse` gained `middleName: string` and **`displayName: string`** (server-computed, locale-aware — see "Locale" above; replaces any client-side `firstName + ' ' + lastName` concatenation, e.g. `toSessionUser()`'s fallback chain and the admin Users list's name column — see `docs/tasks/2026-07-28/Task3_middlename-and-displayname-types.md` in this repo for the frontend-side follow-up). All response DTOs still include `roles: string[] | null`, cached from Auth / denormalized at creation. See `src/services/user/`.
 
 ## Pagination style
 

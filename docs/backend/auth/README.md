@@ -39,7 +39,7 @@ All four return `ObjectApiResponse` with `data: null` — there is nothing to un
 
 ## Request/response DTOs
 
-`LoginRequest { email, password }`, `RegisterRequest { email, password, firstName, lastName, phoneNumber }`. No response DTOs — see above.
+`LoginRequest { email, password }`, `RegisterRequest { email, password, firstName, lastName, phoneNumber, middleName }` (`middleName` optional, added 2026-07-28 alongside the User service's MiddleName field — see `docs/backend/user/README.md`). No response DTOs — see above.
 
 ## Pagination style
 

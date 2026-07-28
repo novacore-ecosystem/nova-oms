@@ -2,6 +2,18 @@
 
 One line per still-open task, most recent date first. Per-task detail lives in each date folder — see [README.md](./README.md) for the convention.
 
+## 2026-07-28
+
+Source: paired with the SimpleShop backend repo's planning-only epic, "User Service Search, Elasticsearch, Localization & Cache Layer" (`SimpleShop/docs/tasks/2026-07-28/00-architecture-and-plan.md`). Backend Tasks 1-16 and 18 shipped the same day; Task 6 (doc sync) unblocked and completed from the backend side. Tasks 1-4 (actual frontend UI/type code) remain not started.
+
+- [b] Task 1 — Add MiddleName to User admin forms (`2026-07-28/Task1_middlename-user-forms.md`) — backend Task 2 shipped; frontend code not started
+- [b] Task 2 — Add MiddleName to Register flow (`2026-07-28/Task2_middlename-register-flow.md`) — backend Task 3 shipped; frontend code not started
+- [b] Task 3 — Update types + adopt server DisplayName (`2026-07-28/Task3_middlename-and-displayname-types.md`) — backend Tasks 2, 5 shipped; frontend code not started
+- [b] Task 4 — Update User search UI for Elasticsearch-backed endpoint (`2026-07-28/Task4_search-users-es-cutover.md`) — backend Task 10 shipped (contract unchanged); frontend verification not started
+- [ ] Task 5 — Locale switcher UI — optional, product decision needed (`2026-07-28/Task5_locale-switcher-ui-followup.md`) — key finding: `Accept-Language` is already sent on every request today (`src/shared/lib/api/client.ts:23`), always `"en"` since no switcher UI or second locale exists
+- [x] Task 6 — Update backend-User mirror doc (`2026-07-28/Task6_backend-user-readme-sync.md`) — done.
+- [ ] Task 7 — Add i18n message labels for MiddleName (`2026-07-28/Task7_i18n-message-labels.md`) — no blocker
+
 ## 2026-07-27
 
 Source: full-system business-requirements audit (Product, Customer, Order+concurrency, Audit Log, Inventory) — read-only, no fixes applied yet. 12 tasks opened; 6 fixed, 5 blocked on the paired SimpleShop backend task, rest still open. A second audit pass this date (SmartCommerce V3 Search/Variation/Cart-Stock checklist) opened Tasks 13-17 — all 5 resolved same day, paired with the corresponding SimpleShop backend tasks. See [2026-07-27/PROGRESS.md](./2026-07-27/PROGRESS.md) for detail.
