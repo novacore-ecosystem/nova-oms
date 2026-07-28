@@ -16,6 +16,7 @@ import {
   removeProductCategory,
   assignProductTag,
   removeProductTag,
+  rebuildProductSearchIndex,
   type SearchProductsParams,
 } from '@/services/product';
 import type {
@@ -196,5 +197,13 @@ export function useRemoveTagMutation() {
     mutationFn: ({ productId, tagId }: { productId: string; tagId: string }) =>
       removeProductTag(productId, tagId),
     onSuccess: (_data, { productId }) => invalidateProduct(queryClient, productId),
+  });
+}
+
+export function useRebuildProductSearchIndexMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: rebuildProductSearchIndex,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: productKeys.lists() }),
   });
 }

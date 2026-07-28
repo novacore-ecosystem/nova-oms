@@ -1,5 +1,12 @@
 {
   "title": "Product Search",
   "searchPlaceholder": "Search products…",
-  "empty": "No products match your search."
+  "empty": "No products match your search.",
+  "rebuildIndex": "Rebuild Index",
+  "rebuildConfirmTitle": "Rebuild search index?",
+  "rebuildConfirmDescription": "Drops and repopulates the Elasticsearch index from the current product data. This may take a moment and briefly affect search results.",
+  "rebuildConfirmDismiss": "Cancel",
+  "rebuildConfirmConfirm": "Rebuild",
+  "rebuildSuccess": "Search index rebuilt — {count} products indexed.",
+  "rebuildError": "Failed to rebuild the search index."
 }

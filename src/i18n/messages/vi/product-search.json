@@ -1,5 +1,12 @@
 {
   "title": "Tìm sản phẩm",
   "searchPlaceholder": "Tìm kiếm sản phẩm…",
-  "empty": "Không có sản phẩm nào khớp với tìm kiếm của bạn."
+  "empty": "Không có sản phẩm nào khớp với tìm kiếm của bạn.",
+  "rebuildIndex": "Xây dựng lại chỉ mục",
+  "rebuildConfirmTitle": "Xây dựng lại chỉ mục tìm kiếm?",
+  "rebuildConfirmDescription": "Xóa và tạo lại chỉ mục Elasticsearch từ dữ liệu sản phẩm hiện tại. Thao tác này có thể mất một chút thời gian và ảnh hưởng tạm thời đến kết quả tìm kiếm.",
+  "rebuildConfirmDismiss": "Hủy",
+  "rebuildConfirmConfirm": "Xây dựng lại",
+  "rebuildSuccess": "Đã xây dựng lại chỉ mục tìm kiếm — {count} sản phẩm đã được lập chỉ mục.",
+  "rebuildError": "Xây dựng lại chỉ mục tìm kiếm thất bại."
 }

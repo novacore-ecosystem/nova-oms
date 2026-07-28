@@ -14,7 +14,7 @@ Source: full-system business-requirements audit covering Product, Customer, Orde
 - [b] **Task 8 — Audit trail dialog's client-side pagination workaround will silently miss data at scale.** Blocked on SimpleShop Task 6 for the real fix; the stray `console.log` cleanup is unblocked.
 - [b] **Task 9 — Display `TotalQuantity` once it exists on the backend.** Blocked on SimpleShop Task 4.
 - [b] **Task 10 — Render `Variant` once it exists on the backend OrderItem DTO.** Blocked on SimpleShop Task 5.
-- [ ] **Task 11 — `RebuildProductSearchIndex` frontend client is dead code** (never called from any component).
+- [x] **Task 11 — `RebuildProductSearchIndex` frontend client is dead code** (never called from any component). Fixed: added `useRebuildProductSearchIndexMutation` and a "Rebuild Index" action (with confirmation dialog) to the Admin-only `ProductSearchPage`, invalidating the product list/search cache on success.
 - [x] **Task 12 — Stale code comments** claiming endpoints/fields don't exist when they now do (or partially do). `OrdersListPage.tsx` comment gone via Task 1; `OrderItems.tsx` comment corrected via Task 6.
 
 ### SmartCommerce V3 Search/Variation/Cart-Stock checklist (same date, second audit pass)

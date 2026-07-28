@@ -2,10 +2,23 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { AppSearchBox, AppEmpty, AppLoading, AppPagination } from '@/shared/ui';
+import {
+  AppSearchBox,
+  AppEmpty,
+  AppLoading,
+  AppPagination,
+  AppModal,
+  SecondaryButton,
+  CancelButton,
+  toast,
+} from '@/shared/ui';
 import { EntityHeader, FilterPanel } from '@/shared/entity';
 import { ProductGrid, ProductCard } from '@/shared/commerce';
-import { useSearchProductsQuery, ProductFilters } from '@/features/products';
+import {
+  useSearchProductsQuery,
+  useRebuildProductSearchIndexMutation,
+  ProductFilters,
+} from '@/features/products';
 import type { SearchProductsParams } from '@/services/product';
 
 const PAGE_SIZE = 12;
@@ -23,11 +36,30 @@ const PAGE_SIZE = 12;
 export function ProductSearchPage() {
   const t = useTranslations('productSearch');
   const [params, setParams] = useState<SearchProductsParams>({ page: 1, pageSize: PAGE_SIZE });
+  const [rebuildConfirmOpen, setRebuildConfirmOpen] = useState(false);
   const { data, isLoading } = useSearchProductsQuery(params);
+  const rebuildMutation = useRebuildProductSearchIndexMutation();
+
+  async function handleRebuildConfirm() {
+    try {
+      const result = await rebuildMutation.mutateAsync();
+      toast.success(t('rebuildSuccess', { count: result.productsIndexed }));
+      setRebuildConfirmOpen(false);
+    } catch {
+      toast.error(t('rebuildError'));
+    }
+  }
 
   return (
     <div className="space-y-4">
-      <EntityHeader title={t('title')} />
+      <EntityHeader
+        title={t('title')}
+        actions={
+          <SecondaryButton onClick={() => setRebuildConfirmOpen(true)}>
+            {t('rebuildIndex')}
+          </SecondaryButton>
+        }
+      />
 
       <div className="flex items-center gap-2">
         <AppSearchBox
@@ -60,6 +92,23 @@ export function ProductSearchPage() {
           />
         </>
       )}
+
+      <AppModal
+        open={rebuildConfirmOpen}
+        onOpenChange={setRebuildConfirmOpen}
+        title={t('rebuildConfirmTitle')}
+        description={t('rebuildConfirmDescription')}
+        footer={
+          <>
+            <CancelButton onClick={() => setRebuildConfirmOpen(false)}>
+              {t('rebuildConfirmDismiss')}
+            </CancelButton>
+            <SecondaryButton onClick={handleRebuildConfirm} loading={rebuildMutation.isPending}>
+              {t('rebuildConfirmConfirm')}
+            </SecondaryButton>
+          </>
+        }
+      />
     </div>
   );
 }
