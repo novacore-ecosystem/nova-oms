@@ -1,0 +1,33 @@
+{
+  "groups": {
+    "iam": "Quản lý người dùng",
+    "catalog": "Danh mục sản phẩm",
+    "sales": "Bán hàng",
+    "inventory": "Kho hàng",
+    "notification": "Thông báo",
+    "system": "Hệ thống"
+  },
+  "items": {
+    "users": "Người dùng",
+    "products": "Sản phẩm",
+    "categories": "Danh mục",
+    "tags": "Thẻ",
+    "productSearch": "Tìm sản phẩm",
+    "shop": "Cửa hàng",
+    "cart": "Giỏ hàng",
+    "checkout": "Thanh toán",
+    "orders": "Đơn hàng",
+    "ordersApprove": "Duyệt đơn hàng",
+    "orderHistory": "Lịch sử đơn hàng",
+    "inventory": "Tồn kho",
+    "warehouses": "Kho hàng",
+    "stockTransactions": "Giao dịch tồn kho",
+    "notifications": "Thông báo",
+    "notificationCampaigns": "Chiến dịch",
+    "notificationRules": "Quy tắc",
+    "notificationGroups": "Nhóm",
+    "notificationChannels": "Kênh",
+    "audit": "Kiểm toán"
+  },
+  "dashboard": "Bảng điều khiển"
+}

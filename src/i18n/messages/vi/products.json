@@ -1,0 +1,114 @@
+{
+  "title": "Sản phẩm",
+  "createButton": "Tạo sản phẩm",
+  "table": {
+    "name": "Tên",
+    "code": "Mã",
+    "price": "Giá",
+    "status": "Trạng thái",
+    "stock": "Tồn kho",
+    "inStock": "Còn hàng",
+    "outOfStock": "Hết hàng",
+    "categories": "Danh mục",
+    "tags": "Thẻ",
+    "updatedAt": "Cập nhật"
+  },
+  "filters": {
+    "category": "Danh mục",
+    "tag": "Thẻ",
+    "status": "Trạng thái",
+    "sortBy": "Sắp xếp theo",
+    "sortByOptions": {
+      "name": "Tên",
+      "price": "Giá",
+      "updatedAt": "Cập nhật gần nhất"
+    },
+    "sortDescending": "Giảm dần",
+    "allCategories": "Tất cả danh mục",
+    "allTags": "Tất cả thẻ",
+    "anyStatus": "Mọi trạng thái"
+  },
+  "createDialog": {
+    "title": "Tạo sản phẩm",
+    "description": "Sản phẩm được tạo cùng với ít nhất một biến thể.",
+    "fields": {
+      "code": "Mã",
+      "name": "Tên",
+      "slug": "Đường dẫn",
+      "description": "Mô tả",
+      "variationSku": "SKU ban đầu",
+      "variationPrice": "Giá ban đầu"
+    }
+  },
+  "detail": {
+    "untitled": "Sản phẩm",
+    "tabs": {
+      "general": "Tổng quan",
+      "variants": "Biến thể",
+      "categories": "Danh mục",
+      "tags": "Thẻ",
+      "metadata": "Thông tin khác"
+    },
+    "generalForm": {
+      "name": "Tên",
+      "description": "Mô tả",
+      "slug": "Đường dẫn",
+      "save": "Lưu thay đổi"
+    },
+    "metadata": {
+      "id": "ID",
+      "code": "Mã",
+      "createdAt": "Ngày tạo",
+      "updatedAt": "Ngày cập nhật"
+    },
+    "notFound": "Không tìm thấy sản phẩm."
+  },
+  "variants": {
+    "addButton": "Thêm biến thể",
+    "table": {
+      "name": "Tên",
+      "sku": "SKU",
+      "price": "Giá",
+      "status": "Trạng thái",
+      "default": "Mặc định"
+    },
+    "setDefault": "Đặt làm mặc định",
+    "lastVariantNotice": "Sản phẩm phải luôn có ít nhất một biến thể — đây là biến thể cuối cùng và không thể xóa.",
+    "formDialog": {
+      "createTitle": "Thêm biến thể",
+      "editTitle": "Sửa biến thể",
+      "name": "Tên biến thể",
+      "sku": "SKU",
+      "price": "Giá",
+      "barcode": "Mã vạch",
+      "cost": "Giá vốn",
+      "status": "Trạng thái",
+      "images": "Hình ảnh"
+    }
+  },
+  "categoriesTab": {
+    "description": "Gán sản phẩm này vào một hoặc nhiều danh mục.",
+    "none": "Chưa gán danh mục nào."
+  },
+  "tagsTab": {
+    "description": "Gán một hoặc nhiều thẻ cho sản phẩm này.",
+    "none": "Chưa gán thẻ nào."
+  },
+  "toast": {
+    "createSuccess": "Đã tạo sản phẩm.",
+    "createError": "Không thể tạo sản phẩm.",
+    "updateSuccess": "Đã cập nhật sản phẩm.",
+    "updateError": "Không thể cập nhật sản phẩm.",
+    "deleteSuccess": "Đã xóa sản phẩm.",
+    "deleteError": "Không thể xóa sản phẩm — sản phẩm có thể vẫn đang được tham chiếu ở nơi khác.",
+    "variationAdded": "Đã thêm biến thể.",
+    "variationUpdated": "Đã cập nhật biến thể.",
+    "variationDeleted": "Đã xóa biến thể.",
+    "variationReordered": "Đã cập nhật thứ tự biến thể.",
+    "defaultVariationSet": "Đã cập nhật biến thể mặc định.",
+    "categoryAssigned": "Đã gán danh mục.",
+    "categoryRemoved": "Đã gỡ danh mục.",
+    "tagAssigned": "Đã gán thẻ.",
+    "tagRemoved": "Đã gỡ thẻ."
+  }
+}

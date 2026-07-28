@@ -1,0 +1,31 @@
+{
+  "stockQuantity": {
+    "inStock": "Còn hàng",
+    "outOfStock": "Hết hàng"
+  },
+  "stockStatusBadge": {
+    "code": "Mã {value}"
+  },
+  "summaryCard": {
+    "variant": "Biến thể",
+    "warehouse": "Kho hàng",
+    "quantity": "Số lượng"
+  },
+  "transactionTimeline": {
+    "empty": "Chưa có giao dịch nào được ghi nhận cho bản ghi tồn kho này.",
+    "quantityChanged": "Số lượng thay đổi",
+    "quantityAfter": "Số lượng sau"
+  },
+  "warehouseSelector": {
+    "placeholder": "Chọn một kho hàng"
+  },
+  "filters": {
+    "warehouse": "Kho hàng",
+    "type": "Loại",
+    "anyType": "Mọi loại"
+  },
+  "toolbar": {
+    "openByIdPlaceholder": "Mở theo ID...",
+    "open": "Mở"
+  }
+}

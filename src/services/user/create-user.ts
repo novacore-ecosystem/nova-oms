@@ -7,6 +7,7 @@ export interface CreateUserRequest {
   userName: string;
   phoneNumber: string;
   firstName: string;
+  middleName?: string;
   lastName: string;
   /** Root may grant Admin or User; Admin may only grant User. */
   roles?: string[];

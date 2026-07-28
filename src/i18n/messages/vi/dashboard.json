@@ -1,0 +1,9 @@
+{
+  "welcome": "Chào mừng trở lại",
+  "subtitle": "Đây là những gì đang diễn ra trong cửa hàng của bạn hôm nay.",
+  "stats": {
+    "totalOrders": "Tổng số đơn hàng",
+    "pendingOrders": "Đơn hàng đang chờ",
+    "lowStockItems": "Sản phẩm sắp hết hàng"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Người dùng",
+  "rolesSnapshotNote": "Vai trò hiển thị ở đây là ảnh chụp tại thời điểm tài khoản được tạo — thay đổi vai trò ở nơi khác sẽ chưa cập nhật hồi tố vào danh sách này.",
+  "searchPlaceholder": "Tìm theo tên, email hoặc tên đăng nhập…",
+  "tabs": {
+    "admin": "Quản trị viên",
+    "user": "Người dùng thường"
+  },
+  "filters": {
+    "phone": "Số điện thoại",
+    "phonePlaceholder": "ví dụ: 098 hoặc 8888",
+    "phoneMode": "Kiểu khớp",
+    "phoneModePrefix": "Bắt đầu bằng",
+    "phoneModeSuffix": "Kết thúc bằng"
+  },
+  "table": {
+    "name": "Tên",
+    "email": "Email",
+    "username": "Tên đăng nhập",
+    "roles": "Vai trò",
+    "status": "Trạng thái",
+    "actions": "Thao tác"
+  },
+  "createDialog": {
+    "title": "Tạo người dùng",
+    "description": "Thêm một tài khoản người dùng mới."
+  },
+  "editDialog": {
+    "title": "Sửa người dùng",
+    "description": "Cập nhật thông tin hồ sơ của người dùng này."
+  },
+  "fields": {
+    "email": "Email",
+    "userName": "Tên đăng nhập",
+    "phoneNumber": "Số điện thoại",
+    "firstName": "Tên",
+    "middleName": "Tên đệm",
+    "lastName": "Họ",
+    "tempPassword": "Mật khẩu tạm thời"
+  },
+  "actions": {
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "auditTrail": "Lịch sử thay đổi"
+  },
+  "deleteNotAvailable": "Không khả dụng — hệ thống chưa hỗ trợ xóa người dùng.",
+  "toast": {
+    "createSuccess": "Đã tạo người dùng. Lưu ý: người dùng sẽ chưa xuất hiện trong danh sách này ngay — xem ghi chú ở trên.",
+    "createError": "Không thể tạo người dùng.",
+    "updateSuccess": "Đã cập nhật người dùng.",
+    "updateError": "Không thể cập nhật người dùng."
+  },
+  "auditTrail": {
+    "title": "Lịch sử thay đổi",
+    "description": "Các thay đổi đã ghi nhận cho người dùng này (chỉ các sự kiện từ dịch vụ Người dùng).",
+    "empty": "Không tìm thấy lịch sử thay đổi nào cho người dùng này trong khoảng thời gian đã tải."
+  }
+}

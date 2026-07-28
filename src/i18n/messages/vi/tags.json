@@ -1,0 +1,29 @@
+{
+  "title": "Thẻ",
+  "createButton": "Tạo thẻ",
+  "searchPlaceholder": "Tìm kiếm thẻ…",
+  "table": {
+    "code": "Mã",
+    "name": "Tên"
+  },
+  "formDialog": {
+    "createTitle": "Tạo thẻ",
+    "editTitle": "Sửa thẻ",
+    "code": "Mã",
+    "name": "Tên"
+  },
+  "detailDrawer": {
+    "title": "Thẻ",
+    "description": "Chi tiết thẻ và lịch sử thay đổi.",
+    "code": "Mã",
+    "id": "ID"
+  },
+  "toast": {
+    "createSuccess": "Đã tạo thẻ.",
+    "createError": "Không thể tạo thẻ.",
+    "updateSuccess": "Đã cập nhật thẻ.",
+    "updateError": "Không thể cập nhật thẻ.",
+    "deleteSuccess": "Đã xóa thẻ.",
+    "deleteError": "Không thể xóa — thẻ có thể vẫn đang được gán cho sản phẩm."
+  }
+}

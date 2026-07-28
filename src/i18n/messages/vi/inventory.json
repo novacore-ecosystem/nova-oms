@@ -1,0 +1,136 @@
+{
+  "warehouses": {
+    "title": "Kho hàng",
+    "createButton": "Tạo kho hàng",
+    "searchPlaceholder": "Tìm theo mã hoặc tên...",
+    "emptyTitle": "Chưa có kho hàng nào",
+    "emptyDescription": "Tạo một kho mới, hoặc mở kho hiện có theo ID.",
+    "updateNotAvailable": "Không khả dụng — hệ thống chưa hỗ trợ cập nhật kho hàng.",
+    "deleteNotAvailable": "Không khả dụng — hệ thống chưa hỗ trợ xóa kho hàng.",
+    "table": {
+      "code": "Mã",
+      "name": "Tên",
+      "address": "Địa chỉ",
+      "status": "Trạng thái"
+    },
+    "actions": {
+      "view": "Xem",
+      "edit": "Sửa",
+      "delete": "Xóa"
+    },
+    "createDialog": {
+      "title": "Tạo kho hàng",
+      "fields": {
+        "code": "Mã",
+        "name": "Tên",
+        "address": "Địa chỉ"
+      }
+    },
+    "toast": {
+      "createSuccess": "Đã tạo kho hàng.",
+      "createError": "Không thể tạo kho hàng."
+    },
+    "detail": {
+      "untitled": "Kho hàng",
+      "notFound": "Không tìm thấy kho hàng.",
+      "noStock": "Kho này chưa có bản ghi tồn kho nào.",
+      "tabs": {
+        "summary": "Tổng quan",
+        "stock": "Tồn kho",
+        "transactions": "Giao dịch",
+        "metadata": "Thông tin khác"
+      },
+      "metadata": {
+        "id": "ID",
+        "code": "Mã",
+        "address": "Địa chỉ",
+        "status": "Trạng thái",
+        "createdAt": "Ngày tạo",
+        "updatedAt": "Ngày cập nhật"
+      },
+      "stockTable": {
+        "product": "Sản phẩm",
+        "quantity": "Số lượng"
+      },
+      "actions": {
+        "view": "Xem"
+      }
+    }
+  },
+  "stock": {
+    "title": "Tồn kho",
+    "description": "Tra cứu tồn kho theo thời gian thực cho một sản phẩm, hoặc duyệt các bản ghi tồn kho.",
+    "lookup": {
+      "title": "Tra cứu tồn kho",
+      "searchPlaceholder": "Tìm sản phẩm...",
+      "allVariations": "Tất cả biến thể (tổng)",
+      "totalQuantity": "Tổng số lượng",
+      "rollupNote": "Được tổng hợp trên tất cả các kho (hoặc thu hẹp theo biến thể đã chọn) — hệ thống không cung cấp chi tiết theo từng kho."
+    },
+    "records": {
+      "title": "Bản ghi tồn kho",
+      "emptyTitle": "Chưa có bản ghi tồn kho nào",
+      "emptyDescription": "Các bản ghi sẽ xuất hiện ở đây khi có thao tác nhập/xuất/điều chỉnh kho, hoặc mở trực tiếp theo ID."
+    },
+    "table": {
+      "product": "Sản phẩm",
+      "warehouse": "Kho hàng",
+      "quantity": "Số lượng"
+    },
+    "actions": {
+      "view": "Xem"
+    }
+  },
+  "stockDetail": {
+    "title": "Bản ghi tồn kho",
+    "notFound": "Không tìm thấy bản ghi tồn kho.",
+    "tabs": {
+      "actions": "Thao tác",
+      "transactions": "Giao dịch",
+      "metadata": "Thông tin khác"
+    },
+    "actions": {
+      "stockIn": "Nhập kho",
+      "stockOut": "Xuất kho",
+      "adjust": "Điều chỉnh",
+      "transfer": "Chuyển kho",
+      "transferNotAvailable": "Không khả dụng — hệ thống chưa có endpoint chuyển kho.",
+      "stockInTitle": "Nhập kho",
+      "stockOutTitle": "Xuất kho",
+      "adjustTitle": "Điều chỉnh tồn kho",
+      "quantity": "Số lượng",
+      "newQuantity": "Số lượng mới",
+      "reason": "Lý do",
+      "stockInSuccess": "Đã nhập kho.",
+      "stockOutSuccess": "Đã xuất kho.",
+      "adjustSuccess": "Đã điều chỉnh tồn kho.",
+      "actionError": "Không thể hoàn tất thao tác."
+    },
+    "metadata": {
+      "id": "ID",
+      "productId": "Mã sản phẩm",
+      "variationId": "Mã biến thể",
+      "warehouseId": "Mã kho hàng",
+      "createdAt": "Ngày tạo",
+      "updatedAt": "Ngày cập nhật"
+    }
+  },
+  "transactions": {
+    "title": "Giao dịch tồn kho",
+    "description": "Mọi biến động tồn kho trên tất cả các bản ghi, có thể lọc theo kho hàng và loại giao dịch.",
+    "emptyTitle": "Chưa có giao dịch nào",
+    "emptyDescription": "Các giao dịch sẽ xuất hiện ở đây khi có thao tác nhập/xuất/điều chỉnh kho.",
+    "typeOption": "Loại {value}",
+    "table": {
+      "type": "Loại",
+      "inventoryId": "Mã tồn kho",
+      "quantityChanged": "Số lượng thay đổi",
+      "quantityAfter": "Số lượng sau",
+      "reason": "Lý do",
+      "createdAt": "Ngày tạo"
+    },
+    "actions": {
+      "viewRecord": "Xem bản ghi"
+    }
+  }
+}

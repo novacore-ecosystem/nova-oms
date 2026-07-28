@@ -7,6 +7,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 import { AppBreadcrumb, type AppBreadcrumbItem } from '@/shared/ui';
 import { navGroups } from '@/shared/config/nav';
+import { LocaleSwitcher } from './LocaleSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 import { UserMenu } from './UserMenu';
 
@@ -48,6 +49,7 @@ export function Topbar({ onLogout, notificationSlot }: TopbarProps) {
       <AppBreadcrumb items={items} />
       <div className="ml-auto flex items-center gap-1">
         {notificationSlot}
+        <LocaleSwitcher />
         <ThemeToggle />
         <UserMenu onLogout={onLogout} />
       </div>

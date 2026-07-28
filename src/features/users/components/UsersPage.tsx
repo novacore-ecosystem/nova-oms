@@ -69,8 +69,7 @@ function UserRoleTable({ roleTab, onEdit, onAudit }: UserRoleTableProps) {
     {
       id: 'name',
       header: t('table.name'),
-      cell: ({ row }) =>
-        `${row.original.firstName ?? ''} ${row.original.lastName ?? ''}`.trim() || '—',
+      cell: ({ row }) => row.original.displayName || '—',
     },
     { accessorKey: 'email', header: t('table.email') },
     { accessorKey: 'userName', header: t('table.username') },
@@ -184,6 +183,7 @@ export function UsersPage() {
       userId: user.id,
       defaultValues: {
         firstName: user.firstName ?? '',
+        middleName: user.middleName ?? '',
         lastName: user.lastName ?? '',
         phoneNumber: user.phoneNumber ?? '',
       },

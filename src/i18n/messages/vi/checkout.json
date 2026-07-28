@@ -1,0 +1,43 @@
+{
+  "title": "Thanh toán",
+  "emptyTitle": "Không có gì để thanh toán",
+  "emptyDescription": "Giỏ hàng của bạn đang trống — hãy thêm sản phẩm trước khi thanh toán.",
+  "errorTitle": "Không thể tải giỏ hàng",
+  "errorDescription": "Đã có lỗi xảy ra khi tải giỏ hàng. Vui lòng thử lại.",
+  "browseProducts": "Xem sản phẩm",
+  "placeOrder": "Đặt hàng",
+  "successTitle": "Đặt hàng thành công",
+  "successDescription": "Đơn hàng {orderId} đã được tạo — tổng cộng {total}.",
+  "viewOrder": "Xem đơn hàng",
+  "continueShopping": "Tiếp tục mua sắm",
+  "back": "Quay lại",
+  "continueButton": "Tiếp tục",
+  "insufficientStockNotice": "Một hoặc nhiều sản phẩm không còn đủ hàng trong kho. Hãy chỉnh sửa giỏ hàng để xóa hoặc giảm số lượng trước khi tiếp tục.",
+  "toast": {
+    "success": "Đặt hàng thành công.",
+    "error": "Không thể đặt hàng.",
+    "conflict": "Giỏ hàng của bạn đã thay đổi — vui lòng kiểm tra lại trước khi đặt hàng.",
+    "insufficientStock": "Một hoặc nhiều sản phẩm đã hết hàng trong lúc bạn thanh toán — vui lòng kiểm tra lại giỏ hàng."
+  },
+  "steps": {
+    "cart": "Giỏ hàng",
+    "owner": "Thông tin người nhận",
+    "confirm": "Xác nhận",
+    "complete": "Hoàn tất"
+  },
+  "cartStep": {
+    "editCart": "Chỉnh sửa giỏ hàng"
+  },
+  "ownerStep": {
+    "title": "Đơn hàng này dành cho ai?",
+    "description": "Đã điền sẵn từ tài khoản của bạn — có thể chỉnh sửa bất kỳ trường nào, người nhận đơn hàng không nhất thiết phải là người đăng nhập.",
+    "customerName": "Họ và tên",
+    "customerPhone": "Số điện thoại",
+    "shippingAddress": "Địa chỉ giao hàng"
+  },
+  "confirmStep": {
+    "title": "Xem lại đơn hàng",
+    "description": "Kiểm tra thông tin bên dưới trước khi đặt hàng.",
+    "orderOwner": "Người nhận đơn hàng"
+  }
+}

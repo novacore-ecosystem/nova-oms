@@ -1,0 +1,22 @@
+{
+  "timestamp": {
+    "justNow": "Vừa xong",
+    "minutes": "{count} phút trước",
+    "hours": "{count} giờ trước",
+    "days": "{count} ngày trước"
+  },
+  "item": {
+    "untitled": "Thông báo không có tiêu đề",
+    "markRead": "Đánh dấu đã đọc"
+  },
+  "emptyState": {
+    "emptyTitle": "Không có thông báo",
+    "emptyDescription": "Bạn đã xem hết tất cả thông báo.",
+    "errorTitle": "Không thể tải thông báo",
+    "errorDescription": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+    "retry": "Thử lại"
+  },
+  "actions": {
+    "markAllRead": "Đánh dấu tất cả đã đọc"
+  }
+}

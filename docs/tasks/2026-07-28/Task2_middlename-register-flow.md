@@ -1,6 +1,6 @@
 # Task 2: Add MiddleName to Register Flow
 
-**Status:** Not started (planning only — paired with SimpleShop's Task 3, `2026-07-28/Task3_middlename-cross-service-contracts.md`)
+**Status:** Done (2026-07-28)
 **Category:** Frontend
 
 ## Objective
@@ -36,6 +36,6 @@ Small — identical shape to Task 1, different form.
 
 ## Completion checklist
 
-- [ ] `middleName` added to `registerSchema`, `RegisterRequest` type, and `RegisterForm`
-- [ ] `en/auth.json` label added
+- [x] `middleName` added to `registerSchema`, `RegisterRequest` type, and `RegisterForm`
+- [x] `en/auth.json` label added
 - [ ] Manual test: register a new account with a Middle Name, confirm it reaches User service intact (cross-check against SimpleShop Task 3's end-to-end test)

@@ -24,6 +24,7 @@ export function CreateUserForm({ tabRole, onDone }: CreateUserFormProps) {
       userName: '',
       phoneNumber: '',
       firstName: '',
+      middleName: '',
       lastName: '',
       tempPassword: '',
       roles: [tabRole],
@@ -42,8 +43,9 @@ export function CreateUserForm({ tabRole, onDone }: CreateUserFormProps) {
 
   return (
     <Form form={form} onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-3 gap-4">
         <FormField<CreateUserFormValues> name="firstName" label={t('fields.firstName')} />
+        <FormField<CreateUserFormValues> name="middleName" label={t('fields.middleName')} />
         <FormField<CreateUserFormValues> name="lastName" label={t('fields.lastName')} />
       </div>
       <FormField<CreateUserFormValues> name="email" type="email" label={t('fields.email')} />

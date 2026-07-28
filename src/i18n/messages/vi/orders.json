@@ -1,0 +1,109 @@
+{
+  "title": "Đơn hàng",
+  "refresh": "Làm mới",
+  "searchPlaceholder": "Tìm theo tên khách hàng...",
+  "anyStatus": "Mọi trạng thái",
+  "table": {
+    "orderId": "Mã đơn hàng",
+    "customerName": "Khách hàng",
+    "phone": "Điện thoại",
+    "status": "Trạng thái",
+    "total": "Tổng cộng",
+    "createdAt": "Ngày tạo"
+  },
+  "filters": {
+    "status": "Trạng thái",
+    "orderId": "Mã đơn hàng",
+    "orderIdPlaceholder": "Mã đơn hàng chính xác...",
+    "phone": "Điện thoại khách hàng",
+    "phonePlaceholder": "Lọc theo số điện thoại...",
+    "phoneMode": "Kiểu khớp",
+    "phoneModePrefix": "Bắt đầu bằng",
+    "phoneModeSuffix": "Kết thúc bằng",
+    "dateFrom": "Từ ngày",
+    "dateTo": "Đến ngày",
+    "sort": "Sắp xếp theo"
+  },
+  "sortOptions": {
+    "createdAtDesc": "Mới nhất trước",
+    "createdAtAsc": "Cũ nhất trước"
+  },
+  "detail": {
+    "title": "Đơn hàng {id}",
+    "notFound": "Không tìm thấy đơn hàng.",
+    "cancelSuccess": "Đã hủy đơn hàng.",
+    "cancelError": "Không thể hủy đơn hàng — có thể đơn đã bị hủy hoặc đã hoàn tất.",
+    "cancelConfirmTitle": "Hủy đơn hàng này?",
+    "cancelConfirmDescription": "Thao tác này yêu cầu hệ thống hủy đơn hàng. Sẽ bị từ chối nếu đơn hàng đã bị hủy hoặc đã hoàn tất.",
+    "cancelConfirmDismiss": "Giữ đơn hàng",
+    "cancelConfirmConfirm": "Hủy đơn hàng",
+    "deleteTrigger": "Xóa đơn hàng",
+    "deleteSuccess": "Đã xóa đơn hàng.",
+    "deleteError": "Không thể xóa đơn hàng — đơn có thể không còn ở trạng thái Đang chờ hoặc Đã hủy.",
+    "deleteConfirmTitle": "Xóa đơn hàng này?",
+    "deleteConfirmDescription": "Thao tác này sẽ xóa vĩnh viễn đơn hàng. Chỉ có thể xóa đơn ở trạng thái Đang chờ hoặc Đã hủy, và không thể hoàn tác.",
+    "deleteConfirmDismiss": "Giữ đơn hàng",
+    "deleteConfirmConfirm": "Xóa đơn hàng",
+    "tabs": {
+      "products": "Sản phẩm",
+      "customer": "Khách hàng",
+      "timeline": "Dòng thời gian",
+      "metadata": "Thông tin khác"
+    },
+    "editOwnerInfo": {
+      "trigger": "Sửa thông tin giao hàng",
+      "title": "Sửa thông tin giao hàng",
+      "phone": "Số điện thoại",
+      "shippingAddress": "Địa chỉ giao hàng",
+      "success": "Đã cập nhật thông tin giao hàng.",
+      "error": "Không thể cập nhật thông tin giao hàng — đơn hàng có thể không còn chỉnh sửa được."
+    },
+    "editItems": {
+      "trigger": "Sửa sản phẩm",
+      "title": "Sửa sản phẩm trong đơn hàng",
+      "variation": "Biến thể",
+      "selectVariation": "Chọn một biến thể",
+      "quantity": "Số lượng",
+      "discount": "Giảm giá",
+      "addItem": "Thêm sản phẩm",
+      "searchPlaceholder": "Tìm sản phẩm theo tên hoặc mã...",
+      "addButton": "Thêm",
+      "success": "Đã cập nhật sản phẩm trong đơn hàng.",
+      "error": "Không thể cập nhật đơn hàng — đơn có thể không còn ở trạng thái Đang chờ, hoặc một sản phẩm không còn khả dụng/hết hàng."
+    }
+  },
+  "approve": {
+    "title": "Duyệt đơn hàng",
+    "refresh": "Làm mới",
+    "emptyTitle": "Không có đơn nào cần duyệt",
+    "emptyDescription": "Các đơn hàng đã xác nhận đang chờ xử lý sẽ xuất hiện ở đây.",
+    "approveAction": "Duyệt",
+    "approveSuccess": "Đơn hàng đã được đánh dấu hoàn tất.",
+    "approveError": "Không thể hoàn tất đơn hàng — đơn có thể không còn ở trạng thái Đã xác nhận.",
+    "cancelAction": "Hủy",
+    "cancelSuccess": "Đã hủy đơn hàng.",
+    "cancelError": "Không thể hủy đơn hàng — có thể đơn đã bị hủy hoặc đã hoàn tất.",
+    "cancelConfirmTitle": "Hủy đơn hàng này?",
+    "cancelConfirmDescription": "Thao tác này yêu cầu hệ thống hủy đơn hàng. Sẽ bị từ chối nếu đơn hàng đã bị hủy hoặc đã hoàn tất.",
+    "cancelConfirmDismiss": "Giữ đơn hàng",
+    "cancelConfirmConfirm": "Hủy đơn hàng",
+    "table": {
+      "orderId": "Mã đơn hàng",
+      "customerName": "Khách hàng",
+      "status": "Trạng thái",
+      "total": "Tổng cộng",
+      "createdAt": "Ngày tạo"
+    }
+  },
+  "history": {
+    "title": "Lịch sử đơn hàng",
+    "refresh": "Làm mới",
+    "anyStatus": "Mọi trạng thái",
+    "emptyTitle": "Chưa có đơn hàng nào",
+    "emptyDescription": "Các đơn hàng bạn đã đặt sẽ xuất hiện ở đây.",
+    "browseProducts": "Xem sản phẩm",
+    "filters": {
+      "status": "Trạng thái"
+    }
+  }
+}

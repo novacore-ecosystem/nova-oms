@@ -1,0 +1,64 @@
+{
+  "productCard": {
+    "outOfStock": "Hết hàng"
+  },
+  "variantSelector": {
+    "placeholder": "Chọn một biến thể",
+    "unavailable": "Không có biến thể nào có thể mua.",
+    "outOfStock": "Hết hàng"
+  },
+  "quantitySelector": {
+    "decrease": "Giảm số lượng",
+    "increase": "Tăng số lượng"
+  },
+  "cartSummary": {
+    "title": "Tóm tắt đơn hàng",
+    "items": "Sản phẩm",
+    "subtotal": "Tạm tính"
+  },
+  "checkoutSummary": {
+    "title": "Xem lại đơn hàng",
+    "total": "Tổng cộng",
+    "insufficientStock": "Chỉ còn {available}"
+  },
+  "orderStatus": {
+    "pending": "Đang chờ",
+    "confirmed": "Đã xác nhận",
+    "cancelled": "Đã hủy",
+    "completed": "Hoàn tất",
+    "unknown": "Trạng thái {value}"
+  },
+  "orderTimeline": {
+    "placeholder": "Chưa ghi nhận thay đổi trạng thái nào trong phiên này — hệ thống không cung cấp lịch sử thay đổi trạng thái, chỉ có các thay đổi theo thời gian thực khi trang đang mở.",
+    "currentStatus": "Trạng thái hiện tại",
+    "operator": "Người thao tác"
+  },
+  "orderSummaryCard": {
+    "title": "Đơn hàng {id}",
+    "status": "Trạng thái",
+    "total": "Tổng cộng",
+    "createdAt": "Ngày tạo"
+  },
+  "orderItems": {
+    "product": "Sản phẩm",
+    "unitPrice": "Đơn giá",
+    "quantity": "Số lượng",
+    "discount": "Giảm giá",
+    "lineTotal": "Thành tiền"
+  },
+  "orderCustomer": {
+    "title": "Khách hàng",
+    "name": "Họ tên",
+    "phone": "Điện thoại",
+    "id": "Mã khách hàng"
+  },
+  "orderActions": {
+    "cancelOrder": "Hủy đơn hàng"
+  },
+  "orderMetadata": {
+    "orderId": "Mã đơn hàng",
+    "customerId": "Mã khách hàng",
+    "createdAt": "Ngày tạo",
+    "updatedAt": "Ngày cập nhật"
+  }
+}

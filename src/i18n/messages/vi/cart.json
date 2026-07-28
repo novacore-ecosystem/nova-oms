@@ -1,0 +1,13 @@
+{
+  "title": "Giỏ hàng",
+  "emptyTitle": "Giỏ hàng của bạn đang trống",
+  "emptyDescription": "Thêm sản phẩm từ cửa hàng để bắt đầu.",
+  "errorTitle": "Không thể tải giỏ hàng",
+  "errorDescription": "Đã có lỗi xảy ra khi tải giỏ hàng. Vui lòng thử lại.",
+  "browseProducts": "Xem sản phẩm",
+  "clearCart": "Xóa giỏ hàng",
+  "remove": "Xóa",
+  "proceedToCheckout": "Tiến hành thanh toán",
+  "insufficientStock": "Chỉ còn {available} sản phẩm trong kho — hãy xóa hoặc giảm số lượng để tiếp tục.",
+  "insufficientStockNotice": "Một hoặc nhiều sản phẩm không còn đủ hàng trong kho. Hãy xóa hoặc giảm số lượng trước khi thanh toán."
+}

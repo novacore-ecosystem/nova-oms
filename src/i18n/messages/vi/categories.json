@@ -1,0 +1,32 @@
+{
+  "title": "Danh mục",
+  "createButton": "Tạo danh mục",
+  "searchPlaceholder": "Tìm kiếm danh mục…",
+  "empty": "Chưa có danh mục nào.",
+  "addChild": "Thêm danh mục con",
+  "formDialog": {
+    "createTitle": "Tạo danh mục",
+    "editTitle": "Sửa danh mục",
+    "code": "Mã",
+    "name": "Tên",
+    "description": "Mô tả",
+    "parent": "Danh mục cha",
+    "noParent": "Không có (danh mục gốc)",
+    "notFound": "Không thể tải danh mục này."
+  },
+  "detailDrawer": {
+    "title": "Danh mục",
+    "description": "Chi tiết danh mục và lịch sử thay đổi.",
+    "code": "Mã",
+    "status": "Trạng thái",
+    "id": "ID"
+  },
+  "toast": {
+    "createSuccess": "Đã tạo danh mục.",
+    "createError": "Không thể tạo danh mục.",
+    "updateSuccess": "Đã cập nhật danh mục.",
+    "updateError": "Không thể cập nhật danh mục — việc di chuyển này có thể tạo vòng lặp.",
+    "deleteSuccess": "Đã xóa danh mục.",
+    "deleteError": "Không thể xóa — danh mục có thể còn danh mục con hoặc đang được gán cho sản phẩm."
+  }
+}

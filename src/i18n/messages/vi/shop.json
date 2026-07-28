@@ -1,0 +1,24 @@
+{
+  "title": "Cửa hàng",
+  "description": "Duyệt danh mục sản phẩm như một khách hàng thực sự — nơi chính để kiểm chứng toàn bộ hành vi tìm kiếm/lọc sản phẩm.",
+  "searchPlaceholder": "Tìm kiếm sản phẩm...",
+  "addToCart": "Thêm vào giỏ",
+  "addedToCart": "Đã thêm vào giỏ hàng.",
+  "addToCartError": "Không thể thêm vào giỏ hàng.",
+  "outOfStockError": "Sản phẩm vừa hết hàng — vui lòng làm mới trang và thử lại.",
+  "emptyTitle": "Không tìm thấy sản phẩm",
+  "emptyDescription": "Hãy thử tìm kiếm hoặc lọc khác.",
+  "errorTitle": "Không thể tải sản phẩm",
+  "errorDescription": "Đã có lỗi xảy ra khi tải danh mục sản phẩm. Vui lòng thử lại.",
+  "detail": {
+    "untitled": "Sản phẩm",
+    "notFound": "Không tìm thấy sản phẩm.",
+    "variant": "Biến thể",
+    "quantity": "Số lượng",
+    "addToCart": "Thêm vào giỏ",
+    "addedToCart": "Đã thêm vào giỏ hàng.",
+    "addToCartError": "Không thể thêm vào giỏ hàng.",
+    "outOfStock": "Hết hàng",
+    "outOfStockError": "Biến thể này vừa hết hàng — vui lòng chọn biến thể khác."
+  }
+}

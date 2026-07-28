@@ -19,6 +19,11 @@
     "dark": "Dark",
     "system": "System"
   },
+  "locale": {
+    "label": "Language",
+    "en": "English",
+    "vi": "Vietnamese"
+  },
   "userMenu": {
     "profile": "Profile",
     "settings": "Settings",

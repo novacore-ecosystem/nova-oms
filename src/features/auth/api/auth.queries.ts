@@ -11,11 +11,7 @@ import type { LoginFormValues, RegisterFormValues } from '../auth.schema';
 export const CURRENT_USER_QUERY_KEY = ['auth', 'current-user'] as const;
 
 export function toSessionUser(detail: GetUserDetailResponse) {
-  const displayName =
-    [detail.firstName, detail.lastName].filter(Boolean).join(' ').trim() ||
-    detail.userName ||
-    detail.email ||
-    'User';
+  const displayName = detail.displayName || detail.userName || detail.email || 'User';
   return { id: detail.id, displayName, roles: detail.roles ?? [] };
 }
 

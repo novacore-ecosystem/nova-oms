@@ -1,6 +1,6 @@
 # Task 3: Update Types + Adopt Server DisplayName
 
-**Status:** Not started (planning only — paired with SimpleShop's Task 2/5, `2026-07-28/Task{2,5}_*.md`)
+**Status:** Done (2026-07-28)
 **Category:** Frontend
 
 ## Objective
@@ -41,8 +41,8 @@ Small — type additions plus two small find-and-replace-style changes to existi
 
 ## Completion checklist
 
-- [ ] `middleName` added to all `services/user/*.ts` types
-- [ ] `displayName` added once the backend response includes it
-- [ ] `toSessionUser()` updated to prefer server `displayName`
-- [ ] `UsersPage.tsx`'s name column updated to use `displayName` directly
+- [x] `middleName` added to all `services/user/*.ts` types
+- [x] `displayName` added once the backend response includes it
+- [x] `toSessionUser()` updated to prefer server `displayName`
+- [x] `UsersPage.tsx`'s name column updated to use `displayName` directly
 - [ ] Manual test: confirm the header/user-menu display name and the admin list's name column both reflect the server value, not a client recomputation

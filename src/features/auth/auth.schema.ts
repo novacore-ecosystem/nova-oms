@@ -13,6 +13,7 @@ export const registerSchema = z.object({
   email: z.string().min(1).email(),
   password: z.string().min(8),
   firstName: z.string().min(1),
+  middleName: z.string().optional(),
   lastName: z.string().min(1),
   phoneNumber: z.string().min(1),
 });

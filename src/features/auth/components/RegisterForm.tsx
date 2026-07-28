@@ -14,7 +14,14 @@ export function RegisterForm() {
 
   const form = useAppForm<RegisterFormValues>({
     schema: registerSchema,
-    defaultValues: { email: '', password: '', firstName: '', lastName: '', phoneNumber: '' },
+    defaultValues: {
+      email: '',
+      password: '',
+      firstName: '',
+      middleName: '',
+      lastName: '',
+      phoneNumber: '',
+    },
   });
 
   async function handleSubmit(values: RegisterFormValues) {
@@ -34,8 +41,9 @@ export function RegisterForm() {
           {form.formState.errors.root.message}
         </p>
       ) : null}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-3 gap-4">
         <FormField<RegisterFormValues> name="firstName" label={t('firstName')} />
+        <FormField<RegisterFormValues> name="middleName" label={t('middleName')} />
         <FormField<RegisterFormValues> name="lastName" label={t('lastName')} />
       </div>
       <FormField<RegisterFormValues> name="email" type="email" label={t('email')} />

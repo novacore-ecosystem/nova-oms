@@ -8,7 +8,10 @@ export interface GetUserDetailResponse {
   userName: string | null;
   phoneNumber: string | null;
   firstName: string | null;
+  middleName: string | null;
   lastName: string | null;
+  /** Server-computed, locale-aware full name — see docs/backend/user/README.md "Locale". */
+  displayName: string;
   status: UserStatus;
   /** Cached by the Auth service for this user; empty list if nothing cached yet. */
   roles: string[] | null;

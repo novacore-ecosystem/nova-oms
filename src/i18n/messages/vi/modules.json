@@ -1,0 +1,11 @@
+{
+  "users": {
+    "title": "Người dùng",
+    "description": "Quản lý tài khoản quản trị viên và khách hàng."
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "description": "Trung tâm thông báo trong ứng dụng theo thời gian thực."
+  },
+  "audit": { "title": "Kiểm toán", "description": "Nhật ký kiểm toán hoạt động hệ thống, chỉ đọc." }
+}

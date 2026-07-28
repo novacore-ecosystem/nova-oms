@@ -2,15 +2,15 @@
 
 Status legend: `[ ]` not started · `[~]` in progress · `[b]` blocked · `[x]` done
 
-Source: paired with the SimpleShop backend repo's planning-only epic, "User Service Search, Elasticsearch, Localization & Cache Layer" (`SimpleShop/docs/tasks/2026-07-28/00-architecture-and-plan.md`). Read-only frontend impact analysis performed initially; SimpleShop's backend Tasks 1-16 and 18 landed the same day, unblocking Task 6 (documentation) from this side. Tasks 1-4 (actual UI/type code changes) remain not started — this session only updated the backend-mirror doc, not the frontend application code.
+Source: paired with the SimpleShop backend repo's planning-only epic, "User Service Search, Elasticsearch, Localization & Cache Layer" (`SimpleShop/docs/tasks/2026-07-28/00-architecture-and-plan.md`). SimpleShop's backend Tasks 1-16 and 18 landed the same day, unblocking Tasks 1-4 and 6-7 from this side. All 7 frontend tasks implemented same day, including Task 5 (team decided to pursue it now rather than defer).
 
-- [b] Task 1 — Add MiddleName to User admin forms (`Task1_middlename-user-forms.md`) — backend Task 2 has shipped; still not started on this side
-- [b] Task 2 — Add MiddleName to Register flow (`Task2_middlename-register-flow.md`) — backend Task 3 has shipped; still not started on this side
-- [b] Task 3 — Update types + adopt server DisplayName (`Task3_middlename-and-displayname-types.md`) — backend Tasks 2, 5 have shipped; still not started on this side
-- [b] Task 4 — Update User search UI for Elasticsearch-backed endpoint (`Task4_search-users-es-cutover.md`) — backend Task 10 has shipped (contract unchanged); still not started/verified on this side
-- [ ] Task 5 — Locale switcher UI — **explicitly optional, needs a product decision, not required for the backend epic** (`Task5_locale-switcher-ui-followup.md`)
+- [x] Task 1 — Add MiddleName to User admin forms (`Task1_middlename-user-forms.md`) — done: `middleName` optional field added to `users.schema.ts`, `CreateUserForm`/`EditUserForm`.
+- [x] Task 2 — Add MiddleName to Register flow (`Task2_middlename-register-flow.md`) — done: `middleName` optional field added to `auth.schema.ts`, `RegisterForm`, `RegisterRequest`.
+- [x] Task 3 — Update types + adopt server DisplayName (`Task3_middlename-and-displayname-types.md`) — done: `middleName`/`displayName` added to `services/user/*.ts` response types; `toSessionUser()` and `UsersPage.tsx`'s name column now use server `displayName` directly instead of client-side concatenation.
+- [x] Task 4 — Update User search UI for Elasticsearch-backed endpoint (`Task4_search-users-es-cutover.md`) — verified: `CriteriaRequest` shape unchanged, and `users.queries.ts` never filtered on `firstName`/`lastName` individually (only `role`/`phone`), so zero code changes needed. Search-doc comment updated to reflect ES-backed keyword semantics.
+- [x] Task 5 — Locale switcher UI (`Task5_locale-switcher-ui-followup.md`) — done: added `vi` locale (full message-bundle translation, key-parity-checked), a `LocaleSwitcher` dropdown in `Topbar`, cookie-based (`NEXT_LOCALE`) server-side locale resolution in `src/i18n/request.ts` replacing the hardcoded default, and dynamic `<html lang>`. Note: this makes every route dynamically rendered (`cookies()` access in `getRequestConfig`) — acceptable for this authenticated dashboard, but worth knowing.
 - [x] Task 6 — Update backend-User mirror doc (`Task6_backend-user-readme-sync.md`) — done, completed from the backend side.
-- [ ] Task 7 — Add i18n message labels for MiddleName (`Task7_i18n-message-labels.md`) — no blocker, can land early
+- [x] Task 7 — Add i18n message labels for MiddleName (`Task7_i18n-message-labels.md`) — done: `fields.middleName` added to `en/users.json`, `register.middleName` added to `en/auth.json`.
 
 ## Key finding: the locale wire mechanism already works
 

@@ -1,6 +1,6 @@
 # Task 7: Add i18n Message Labels for MiddleName
 
-**Status:** Not started (planning only)
+**Status:** Done (2026-07-28)
 **Category:** Frontend
 
 ## Objective
@@ -29,5 +29,5 @@ Trivial.
 
 ## Completion checklist
 
-- [ ] `fields.middleName` added to `en/users.json`
-- [ ] `register.middleName` added to `en/auth.json`
+- [x] `fields.middleName` added to `en/users.json`
+- [x] `register.middleName` added to `en/auth.json`

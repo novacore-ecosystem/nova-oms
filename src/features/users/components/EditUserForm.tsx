@@ -34,8 +34,9 @@ export function EditUserForm({ userId, defaultValues, onDone }: EditUserFormProp
 
   return (
     <Form form={form} onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-3 gap-4">
         <FormField<UpdateUserFormValues> name="firstName" label={t('fields.firstName')} />
+        <FormField<UpdateUserFormValues> name="middleName" label={t('fields.middleName')} />
         <FormField<UpdateUserFormValues> name="lastName" label={t('fields.lastName')} />
       </div>
       <FormField<UpdateUserFormValues> name="phoneNumber" label={t('fields.phoneNumber')} />

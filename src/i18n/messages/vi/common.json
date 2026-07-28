@@ -1,0 +1,41 @@
+{
+  "actions": {
+    "create": "Tạo mới",
+    "cancel": "Hủy",
+    "back": "Quay lại",
+    "refresh": "Làm mới",
+    "submit": "Gửi",
+    "save": "Lưu",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "view": "Xem",
+    "moveUp": "Di chuyển lên",
+    "moveDown": "Di chuyển xuống",
+    "collapse": "Thu gọn",
+    "expand": "Mở rộng"
+  },
+  "theme": {
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Hệ thống"
+  },
+  "locale": {
+    "label": "Ngôn ngữ",
+    "en": "Tiếng Anh",
+    "vi": "Tiếng Việt"
+  },
+  "userMenu": {
+    "profile": "Hồ sơ",
+    "settings": "Cài đặt",
+    "logout": "Đăng xuất"
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "connected": "Đã kết nối thời gian thực"
+  },
+  "comingSoon": "Sắp ra mắt",
+  "emptyState": {
+    "title": "Chưa có gì ở đây",
+    "description": "Chức năng này chưa được triển khai."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Thông báo",
+  "historyDescription": "Toàn bộ lịch sử thông báo của bạn.",
+  "detail": {
+    "title": "Thông báo",
+    "notFound": "Không tìm thấy thông báo.",
+    "metadata": {
+      "category": "Danh mục",
+      "type": "Loại",
+      "priority": "Mức ưu tiên",
+      "campaignId": "Mã chiến dịch",
+      "expiredAt": "Hết hạn lúc"
+    }
+  }
+}

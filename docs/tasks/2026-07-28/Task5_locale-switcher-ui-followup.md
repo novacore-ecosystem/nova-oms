@@ -1,6 +1,6 @@
 # Task 5: Locale Switcher UI (Optional Follow-up, Not Blocking)
 
-**Status:** Not started (planning only) — **explicitly optional / product decision needed, not required for the backend epic to function**
+**Status:** Done (2026-07-28) — team decided to pursue now
 **Category:** Frontend
 
 ## Objective
@@ -33,9 +33,22 @@ Medium (new UI component + a second full message bundle + i18n config change) �
 
 - None to the current epic if left undone — flagging this only so the team makes an informed, explicit choice rather than assuming locale support "already works" just because the header is being sent.
 
+## What was implemented
+
+- `src/shared/lib/constants.ts`: `SUPPORTED_LOCALES` now `['en', 'vi']`; added `LOCALE_COOKIE_NAME = 'NEXT_LOCALE'`.
+- `src/i18n/messages/vi/*.json`: full Vietnamese translation of all 20 message namespaces, key-parity-checked against `en/`.
+- `src/shared/stores/locale.store.ts`: `setLocale` now also writes the `NEXT_LOCALE` cookie (in addition to its existing localStorage persistence) so the server-rendered `getRequestConfig` can see it — the store itself has no server access.
+- `src/i18n/request.ts`: no longer hardcodes `DEFAULT_LOCALE` — reads the `NEXT_LOCALE` cookie via `next/headers`'s `cookies()`, falling back to `DEFAULT_LOCALE` when unset/unsupported, and selects the matching locale's message set.
+- `src/shared/layout/LocaleSwitcher.tsx` (new): dropdown in `Topbar`, alongside `ThemeToggle`, listing `SUPPORTED_LOCALES`; calls `setLocale` then `router.refresh()` so the newly cookie-selected locale's server-rendered messages take effect immediately.
+- `src/app/layout.tsx`: `<html lang>` now reads the resolved locale via `getLocale()` instead of being hardcoded to `"en"`.
+- `en/common.json` / `vi/common.json`: added `locale.label`/`locale.en`/`locale.vi` labels for the switcher itself.
+
+**Trade-off surfaced during implementation:** reading `cookies()` in `getRequestConfig` opts every route into dynamic (server-rendered per-request) rendering — `next build`'s route table now shows all routes as `ƒ` (dynamic) instead of a mix of `○`/`ƒ`. Acceptable here since this is an authenticated admin dashboard where most routes were already effectively dynamic behind auth guards, but worth knowing if a future push toward more static rendering is planned.
+
 ## Completion checklist
 
-- [ ] **Team decision recorded**: pursue now, defer, or explicitly decline
-- [ ] (If pursued) Locale switcher component built, wired to `useLocaleStore.setLocale`
-- [ ] (If pursued) Second locale added to `SUPPORTED_LOCALES` + message bundle
-- [ ] (If pursued) `src/i18n/request.ts` reads the active locale dynamically instead of the hardcoded default
+- [x] **Team decision recorded**: pursue now
+- [x] Locale switcher component built, wired to `useLocaleStore.setLocale`
+- [x] Second locale added to `SUPPORTED_LOCALES` + message bundle
+- [x] `src/i18n/request.ts` reads the active locale dynamically instead of the hardcoded default
+- [x] Manually verified via curl against the dev server: `NEXT_LOCALE=vi` cookie flips both `<html lang>` and rendered message text (e.g. login page's "Sign in to your SimpleShopUI account" → "Đăng nhập vào tài khoản")

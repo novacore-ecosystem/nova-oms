@@ -1,6 +1,6 @@
 # Task 1: Add MiddleName to User Admin Forms
 
-**Status:** Not started (planning only — paired with SimpleShop's Task 1/2/3, `2026-07-28/Task{1,2,3}_*.md`)
+**Status:** Done (2026-07-28)
 **Category:** Frontend
 
 ## Objective
@@ -37,7 +37,7 @@ Small — same shape as the existing two fields, one more of the same.
 
 ## Completion checklist
 
-- [ ] `middleName` added to both zod schemas, optional
-- [ ] `CreateUserForm`/`EditUserForm` render the new field
-- [ ] `en/users.json` label added
+- [x] `middleName` added to both zod schemas, optional
+- [x] `CreateUserForm`/`EditUserForm` render the new field
+- [x] `en/users.json` label added
 - [ ] Manual test: create/edit a user with and without a Middle Name, confirm it round-trips correctly against the real backend

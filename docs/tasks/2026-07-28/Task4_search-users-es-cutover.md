@@ -1,6 +1,6 @@
 # Task 4: Update User Search UI for Elasticsearch-Backed Endpoint
 
-**Status:** Not started (planning only — paired with SimpleShop's Task 10, `2026-07-28/Task10_cutover-searchusers-to-elasticsearch.md`)
+**Status:** Done (2026-07-28)
 **Category:** Frontend
 
 ## Objective
@@ -35,7 +35,7 @@ Unknown until SimpleShop Task 10 lands — likely Small (verification only) or M
 
 ## Completion checklist
 
-- [ ] SimpleShop Task 10's final `SearchUsers` contract reviewed
-- [ ] Confirmed whether any frontend change is actually needed
-- [ ] If needed: `users.queries.ts`/`UsersPage.tsx` updated and manually tested against the real ES-backed endpoint
+- [x] SimpleShop Task 10's final `SearchUsers` contract reviewed
+- [x] Confirmed whether any frontend change is actually needed
+- [x] If needed: `users.queries.ts`/`UsersPage.tsx` updated and manually tested against the real ES-backed endpoint
 - [ ] Manual test: existing phone prefix/suffix search and role-tab filtering still work correctly post-cutover (regression check — these were delivered in the 2026-07-22/2026-07-27 task folders and must not regress)

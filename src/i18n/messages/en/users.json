@@ -34,6 +34,7 @@
     "userName": "Username",
     "phoneNumber": "Phone number",
     "firstName": "First name",
+    "middleName": "Middle name",
     "lastName": "Last name",
     "tempPassword": "Temporary password"
   },

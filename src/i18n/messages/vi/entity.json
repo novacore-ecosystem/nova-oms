@@ -1,0 +1,67 @@
+{
+  "selection": {
+    "selectedCount": "Đã chọn {count}",
+    "clear": "Bỏ chọn",
+    "bulkDelete": "Xóa hàng loạt",
+    "bulkActionsUnavailable": "Thao tác hàng loạt chưa khả dụng — hệ thống chưa có endpoint hỗ trợ."
+  },
+  "confirmDelete": {
+    "title": "Xóa {name}?",
+    "description": "Hành động này không thể hoàn tác.",
+    "confirm": "Xóa",
+    "cancel": "Hủy"
+  },
+  "filters": {
+    "title": "Bộ lọc",
+    "apply": "Áp dụng",
+    "reset": "Đặt lại"
+  },
+  "columns": {
+    "toggle": "Cột hiển thị"
+  },
+  "auditTrail": {
+    "title": "Lịch sử thay đổi",
+    "description": "Các thay đổi đã ghi nhận cho bản ghi này.",
+    "empty": "Không tìm thấy lịch sử thay đổi nào trong khoảng thời gian đã tải.",
+    "emptyTruncated": "Không tìm thấy lịch sử thay đổi nào trong phạm vi gần nhất đã tìm kiếm — có thể còn các thay đổi cũ hơn chưa được kiểm tra.",
+    "button": "Lịch sử thay đổi",
+    "columns": {
+      "timestamp": "Thời gian",
+      "entityType": "Đối tượng",
+      "detail": "Chi tiết"
+    },
+    "viewDetail": "Xem chi tiết thay đổi"
+  },
+  "auditDetail": {
+    "title": "Chi tiết thay đổi",
+    "description": "Bản ghi đầy đủ trước/sau của thay đổi này.",
+    "notFound": "Không tìm thấy bản ghi thay đổi.",
+    "unknownEntity": "Đối tượng không xác định",
+    "metadata": {
+      "actor": "Người thực hiện",
+      "businessAction": "Hành động",
+      "reason": "Lý do",
+      "service": "Dịch vụ",
+      "timestamp": "Thời gian",
+      "correlationId": "Mã liên kết",
+      "clientIp": "IP máy khách",
+      "requestPath": "Đường dẫn yêu cầu",
+      "traceId": "Mã theo dõi",
+      "userAgent": "Trình duyệt"
+    },
+    "changes": {
+      "title": "Thay đổi",
+      "field": "Trường",
+      "oldValue": "Giá trị cũ",
+      "newValue": "Giá trị mới",
+      "none": "Không có thay đổi cấp trường nào được ghi nhận cho đối tượng này.",
+      "action": "Hành động"
+    }
+  },
+  "refresh": "Làm mới",
+  "imageUrlListField": {
+    "moveUp": "Di chuyển lên",
+    "removeImage": "Xóa ảnh",
+    "urlPlaceholder": "https://…"
+  }
+}
