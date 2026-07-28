@@ -1,13 +1,13 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import { AppModal } from '@/shared/ui';
-import { useAppForm, Form, FormField } from '@/shared/forms';
-import { SubmitButton, CancelButton, toast } from '@/shared/ui';
-import { ImageUrlListField } from '@/shared/entity';
-import { variationFormSchema, type VariationFormValues } from '../products.schema';
-import { useAddVariationMutation, useUpdateVariationMutation } from '../api/products.queries';
 import type { ProductVariationResponse } from '@/services/product';
+import { ImageUrlListField } from '@/shared/entity';
+import { Form, FormField, useAppForm } from '@/shared/forms';
+import { AppModal, CancelButton, SubmitButton, toast } from '@/shared/ui';
+import { useTranslations } from 'next-intl';
+import { useEffect } from 'react';
+import { useAddVariationMutation, useUpdateVariationMutation } from '../api/products.queries';
+import { variationFormSchema, type VariationFormValues } from '../products.schema';
 
 export type VariantFormDialogState =
   | { mode: 'create'; productId: string }
@@ -25,21 +25,32 @@ export function VariantFormDialog({ state, onOpenChange }: VariantFormDialogProp
   const addMutation = useAddVariationMutation();
   const updateMutation = useUpdateVariationMutation();
 
+  debugger;
   const isEdit = state?.mode === 'edit';
-  const defaultValues: VariationFormValues = isEdit
-    ? {
-        sku: state.variation.sku ?? '',
-        name: state.variation.name ?? '',
-        price: String(state.variation.price),
-        barcode: state.variation.barcode ?? '',
-        cost: state.variation.cost != null ? String(state.variation.cost) : undefined,
-        weight: state.variation.weight != null ? String(state.variation.weight) : undefined,
-        status: state.variation.status ?? '',
-        images: state.variation.images ?? [],
-      }
-    : { sku: '', name: '', price: '', barcode: '', images: [] };
+  const defaultValues: VariationFormValues = {
+    sku: '',
+    name: '',
+    price: '',
+    barcode: '',
+    images: [],
+  };
 
   const form = useAppForm<VariationFormValues>({ schema: variationFormSchema, defaultValues });
+
+  useEffect(() => {
+    if (!isEdit) return;
+
+    form.setValues({
+      sku: state.variation.sku ?? '',
+      name: state.variation.name ?? '',
+      price: String(state.variation.price),
+      barcode: state.variation.barcode ?? '',
+      cost: state.variation.cost != null ? String(state.variation.cost) : undefined,
+      weight: state.variation.weight != null ? String(state.variation.weight) : undefined,
+      status: state.variation.status ?? '',
+      images: state.variation.images ?? [],
+    });
+  }, [onOpenChange, state]);
 
   async function handleSubmit(values: VariationFormValues) {
     if (!state) return;
