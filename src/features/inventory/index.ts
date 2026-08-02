@@ -1,3 +1,4 @@
+export * from './components/InventoryOverviewPage';
 export * from './components/WarehousesListPage';
 export * from './components/WarehouseDetailPage';
 export * from './components/StockPage';

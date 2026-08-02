@@ -1,4 +1,27 @@
 {
+  "overview": {
+    "title": "Tổng quan tồn kho",
+    "description": "Theo dõi mức tồn kho theo thời gian thực và hoạt động gần đây trên tất cả các kho.",
+    "stats": {
+      "totalRecords": "Bản ghi tồn kho",
+      "inStock": "Còn hàng",
+      "outOfStock": "Hết hàng",
+      "totalWarehouses": "Kho hàng"
+    },
+    "warehouseTable": {
+      "title": "Tồn kho theo kho hàng",
+      "columns": {
+        "code": "Mã",
+        "name": "Tên",
+        "status": "Trạng thái",
+        "skuCount": "Bản ghi tồn kho"
+      },
+      "empty": "Chưa có kho hàng nào."
+    },
+    "recentTransactions": {
+      "title": "Giao dịch gần đây"
+    }
+  },
   "warehouses": {
     "title": "Kho hàng",
     "createButton": "Tạo kho hàng",

@@ -17,7 +17,7 @@ import {
 } from '@/services/inventory';
 import { getProduct, type GetProductResponse } from '@/services/product';
 import { productKeys } from '@/features/products';
-import type { CriteriaFilter } from '@/services/shared/criteria-request';
+import type { CriteriaFilter, CriteriaSort } from '@/services/shared/criteria-request';
 import type {
   CreateWarehouseFormValues,
   StockInFormValues,
@@ -45,6 +45,9 @@ export const inventoryKeys = {
   transactionSearches: () => [...inventoryKeys.all, 'transaction-search'] as const,
   transactionSearch: (params: InventoryTransactionsSearchParams) =>
     [...inventoryKeys.transactionSearches(), params] as const,
+  stockSplit: (kind: 'in' | 'out') => [...inventoryKeys.all, 'stock-split', kind] as const,
+  warehouseCount: (warehouseId: string) =>
+    [...inventoryKeys.all, 'warehouse-count', warehouseId] as const,
 };
 
 export function useWarehouseQuery(warehouseId: string) {
@@ -120,6 +123,7 @@ export interface InventoryTransactionsSearchParams {
   warehouseId?: string;
   /** Opaque numeric InventoryTransactionType as a string (see types/inventory-transaction-type.ts). */
   type?: string;
+  sorts?: CriteriaSort[];
   page?: number;
   pageSize?: number;
 }
@@ -137,9 +141,75 @@ export function useInventoryTransactionsSearchQuery(
       if (params.type) {
         filters.push({ field: 'type', operator: 'eq', value: Number(params.type) });
       }
-      return searchInventoryTransactions({ filters, page: params.page, pageSize: params.pageSize });
+      return searchInventoryTransactions({
+        filters,
+        sorts: params.sorts,
+        page: params.page,
+        pageSize: params.pageSize,
+      });
     },
   });
+}
+
+/**
+ * Two cheap `pageSize: 1` searches reading only `totalCount` — the backend
+ * has no aggregate stats endpoint, so this is the honest alternative to
+ * fetching every record just to count them. See inventory Overview page.
+ */
+export function useInventoryStockSplitQuery() {
+  const queries = useQueries({
+    queries: [
+      {
+        queryKey: inventoryKeys.stockSplit('in'),
+        queryFn: () =>
+          searchInventories({
+            filters: [{ field: 'quantity', operator: 'gt', value: 0 }],
+            pageSize: 1,
+          }),
+      },
+      {
+        queryKey: inventoryKeys.stockSplit('out'),
+        queryFn: () =>
+          searchInventories({
+            filters: [{ field: 'quantity', operator: 'lte', value: 0 }],
+            pageSize: 1,
+          }),
+      },
+    ],
+  });
+
+  return {
+    inStockCount: queries[0]?.data?.totalCount,
+    outOfStockCount: queries[1]?.data?.totalCount,
+    isLoading: queries.some((q) => q.isLoading),
+  };
+}
+
+/**
+ * Per-warehouse inventory-record count, same useQueries N-parallel shape as
+ * useProductsByIds above — warehouses are low-cardinality reference data
+ * (see WarehousesListPage), so N small requests is the accepted pattern.
+ */
+export function useWarehouseInventoryCountsQuery(warehouseIds: string[]) {
+  const uniqueIds = Array.from(new Set(warehouseIds));
+  const queries = useQueries({
+    queries: uniqueIds.map((id) => ({
+      queryKey: inventoryKeys.warehouseCount(id),
+      queryFn: () =>
+        searchInventories({
+          filters: [{ field: 'warehouseId', operator: 'eq', value: id }],
+          pageSize: 1,
+        }),
+    })),
+  });
+
+  const countById: Record<string, number> = {};
+  uniqueIds.forEach((id, index) => {
+    const count = queries[index]?.data?.totalCount;
+    if (count != null) countById[id] = count;
+  });
+
+  return { countById, isLoading: queries.some((q) => q.isLoading) };
 }
 
 /**

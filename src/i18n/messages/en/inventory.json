@@ -1,4 +1,27 @@
 {
+  "overview": {
+    "title": "Inventory Overview",
+    "description": "Real-time visibility into stock levels and recent activity across every warehouse.",
+    "stats": {
+      "totalRecords": "Inventory Records",
+      "inStock": "In Stock",
+      "outOfStock": "Out of Stock",
+      "totalWarehouses": "Warehouses"
+    },
+    "warehouseTable": {
+      "title": "Stock by Warehouse",
+      "columns": {
+        "code": "Code",
+        "name": "Name",
+        "status": "Status",
+        "skuCount": "Inventory Records"
+      },
+      "empty": "No warehouses yet."
+    },
+    "recentTransactions": {
+      "title": "Recent Transactions"
+    }
+  },
   "warehouses": {
     "title": "Warehouses",
     "createButton": "Create warehouse",
