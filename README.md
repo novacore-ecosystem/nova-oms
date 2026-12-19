@@ -24,3 +24,6 @@ Open [http://localhost:3000](http://localhost:3000).
 | `yarn format` / `yarn format:check` | Prettier             |
 
 A pre-commit hook (Husky + lint-staged) runs lint/format on staged files automatically.
+
+## Tasks
+Open and done work is tracked in `Tasks/README.md`.
